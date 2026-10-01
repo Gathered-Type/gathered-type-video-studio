@@ -1,0 +1,16 @@
+[
+ "1. Knock on a wooden door: A = MMAudio, B = ElevenLabs · predicted MMAudio",
+ "2. Book closing: A = ElevenLabs, B = MMAudio · predicted MMAudio",
+ "3. Keys jingling: A = MMAudio, B = ElevenLabs · predicted MMAudio",
+ "4. Keyboard typing: A = MMAudio, B = ElevenLabs · predicted MMAudio",
+ "5. Crickets at night: A = ElevenLabs, B = MMAudio · predicted MMAudio",
+ "6. Rooster: A = ElevenLabs, B = MMAudio · predicted MMAudio",
+ "7. Motorbike street traffic: A = ElevenLabs, B = MMAudio · predicted MMAudio",
+ "8. Stream over stones: A = MMAudio, B = ElevenLabs · predicted ElevenLabs",
+ "9. Wok sizzle: A = MMAudio, B = ElevenLabs · predicted ElevenLabs",
+ "10. Church bell, one toll: A = MMAudio, B = ElevenLabs · predicted ElevenLabs",
+ "11. Calm heartbeat: A = MMAudio, B = ElevenLabs · predicted ElevenLabs",
+ "12. Deep breath: A = ElevenLabs, B = MMAudio · predicted ElevenLabs",
+ "13. Notification chime: A = MMAudio, B = ElevenLabs · predicted ElevenLabs",
+ "14. Phone swipe: A = ElevenLabs, B = MMAudio · predicted ElevenLabs"
+]

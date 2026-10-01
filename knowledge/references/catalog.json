@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+    "commit": "3d54892e2ae5b0e8d337171e6508bba4cec01ab8",
+    "retrieved": "2026-09-30"
+  },
+  "references": [
+    {
+      "id": "twoclipping-402193",
+      "title": "One object, changing states",
+      "creator": "twoclipping",
+      "tags": [
+        "continuity",
+        "hierarchy"
+      ],
+      "path": "knowledge/references/twoclipping-402193.md",
+      "frames": "knowledge/references/frames/twoclipping-402193.jpg",
+      "frameSha256": "5bca44b2bc2c284ae794adc70019b05df61ae97d1086013e81d9dd8bbcad1e59",
+      "reviewed": "2026-09-30",
+      "inspection": "sampled-frames",
+      "source": {
+        "post": "https://x.com/twoclipping/status/2103273003555402193",
+        "page": "https://skillry.dev/ai-videos/opus-5-5/twoclipping-402193",
+        "media": "https://media.skillry.dev/opus-5-5/twoclipping-402193/original.mp4",
+        "duration": 14.058,
+        "width": 1280,
+        "height": 1280
+      },
+      "sampleTimes": [
+        0,
+        1.27,
+        2.54,
+        3.81,
+        5.08,
+        6.34,
+        7.61,
+        8.88,
+        10.15,
+        11.42,
+        12.69,
+        13.96
+      ]
+    },
+    {
+      "id": "ror-fly-880547",
+      "title": "Show a process accumulating",
+      "creator": "Ror_Fly",
+      "tags": [
+        "development",
+        "hierarchy"
+      ],
+      "path": "knowledge/references/ror-fly-880547.md",
+      "frames": "knowledge/references/frames/ror-fly-880547.jpg",
+      "frameSha256": "6365d4f995479aabd592fd0b6d9afc88c7c1f04aaa2fae13940b4d57756193c6",
+      "reviewed": "2026-09-30",
+      "inspection": "sampled-frames",
+      "source": {
+        "post": "https://x.com/Ror_Fly/status/2102853258582880547",
+        "page": "https://skillry.dev/ai-videos/opus-5-5/ror-fly-880547",
+        "media": "https://media.skillry.dev/opus-5-5/ror-fly-880547/original.mp4",
+        "duration": 30,
+        "width": 1080,
+        "height": 1080
+      },
+      "sampleTimes": [
+        0,
+        2.72,
+        5.44,
+        8.15,
+        10.87,
+        13.59,
+        16.31,
+        19.03,
+        21.75,
+        24.46,
+        27.18,
+        29.9
+      ]
+    },
+    {
+      "id": "moritzkremb-466494",
+      "title": "Headline and supporting evidence",
+      "creator": "moritzkremb",
+      "tags": [
+        "hierarchy",
+        "opening"
+      ],
+      "path": "knowledge/references/moritzkremb-466494.md",
+      "frames": "knowledge/references/frames/moritzkremb-466494.jpg",
+      "frameSha256": "34283c04a4d890659723579486aba43361169791d48bc9ce4d8eb89956d9ea32",
+      "reviewed": "2026-09-30",
+      "inspection": "sampled-frames",
+      "source": {
+        "post": "https://x.com/moritzkremb/status/2103066071838466494",
+        "page": "https://skillry.dev/ai-videos/opus-5-5/moritzkremb-466494",
+        "media": "https://media.skillry.dev/opus-5-5/moritzkremb-466494/original.mp4",
+        "duration": 46.058,
+        "width": 1280,
+        "height": 720
+      },
+      "sampleTimes": [
+        0,
+        2.72,
+        5.44,
+        8.15,
+        10.87,
+        13.59,
+        16.31,
+        19.03,
+        21.75,
+        24.46,
+        27.18,
+        29.9
+      ]
+    },
+    {
+      "id": "songkeys-384673",
+      "title": "Stage a visual discovery",
+      "creator": "songkeys",
+      "tags": [
+        "development",
+        "depth"
+      ],
+      "path": "knowledge/references/songkeys-384673.md",
+      "frames": "knowledge/references/frames/songkeys-384673.jpg",
+      "frameSha256": "6390616b66cdf175fc15cb3cb35f74264fc52dfd41fde43842bbf65d94e36bb6",
+      "reviewed": "2026-09-30",
+      "inspection": "sampled-frames",
+      "source": {
+        "post": "https://x.com/songkeys/status/2102743212922384673",
+        "page": "https://skillry.dev/ai-videos/opus-5-5/songkeys-384673",
+        "media": "https://media.skillry.dev/opus-5-5/songkeys-384673/original.mp4",
+        "duration": 108.053,
+        "width": 1280,
+        "height": 720
+      },
+      "sampleTimes": [
+        0,
+        2.72,
+        5.44,
+        8.15,
+        10.87,
+        13.59,
+        16.31,
+        19.03,
+        21.75,
+        24.46,
+        27.18,
+        29.9
+      ]
+    },
+    {
+      "id": "koldo2k-778767",
+      "title": "A subject becomes a portal",
+      "creator": "koldo2k",
+      "tags": [
+        "continuity",
+        "depth"
+      ],
+      "path": "knowledge/references/koldo2k-778767.md",
+      "frames": "knowledge/references/frames/koldo2k-778767.jpg",
+      "frameSha256": "9979b503f77ca3cbca9e84e2066ed37e99fc8e804d9354de1c7ea566e575409e",
+      "reviewed": "2026-09-30",
+      "inspection": "sampled-frames",
+      "source": {
+        "post": "https://x.com/koldo2k/status/2103129343253778767",
+        "page": "https://skillry.dev/ai-videos/opus-5-5/koldo2k-778767",
+        "media": "https://media.skillry.dev/opus-5-5/koldo2k-778767/original.mp4",
+        "duration": 19.966667,
+        "width": 1280,
+        "height": 720
+      },
+      "sampleTimes": [
+        0,
+        1.79,
+        3.58,
+        5.38,
+        7.17,
+        8.96,
+        10.75,
+        12.55,
+        14.34,
+        16.13,
+        17.92,
+        19.72
+      ]
+    },
+    {
+      "id": "itsolelehmann-762215",
+      "title": "Stable foreground, changing world",
+      "creator": "itsolelehmann",
+      "tags": [
+        "rest",
+        "continuity"
+      ],
+      "path": "knowledge/references/itsolelehmann-762215.md",
+      "frames": "knowledge/references/frames/itsolelehmann-762215.jpg",
+      "frameSha256": "040f664416f01398d4fa3deb8c19b19dbfb8dc77a43e3e9f70669fe83dfaaf0c",
+      "reviewed": "2026-09-30",
+      "inspection": "sampled-frames",
+      "source": {
+        "post": "https://x.com/itsolelehmann/status/2103124033365762215",
+        "page": "https://skillry.dev/ai-videos/opus-5-5/itsolelehmann-762215",
+        "media": "https://media.skillry.dev/opus-5-5/itsolelehmann-762215/original.mp4",
+        "duration": 29.966667,
+        "width": 1280,
+        "height": 720
+      },
+      "sampleTimes": [
+        0,
+        2.7,
+        5.4,
+        8.1,
+        10.81,
+        13.51,
+        16.21,
+        18.91,
+        21.61,
+        24.31,
+        27.02,
+        29.72
+      ]
+    }
+  ]
+}

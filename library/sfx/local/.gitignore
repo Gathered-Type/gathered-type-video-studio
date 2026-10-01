@@ -1,0 +1,6 @@
+inbox/*
+!inbox/.gitkeep
+sounds/*
+!sounds/.gitkeep
+build/*
+!build/.gitkeep

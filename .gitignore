@@ -1,0 +1,59 @@
+# dependencies
+node_modules/
+.venv/
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# generated per video (re-create with render.mjs / mix.py / check.sh)
+videos/*/preview/
+videos/*/check/
+videos/*/critique/
+videos/*/build/
+videos/*/audio/*.wav
+videos/*/audio/*.mp3
+videos/*/audio/*.flac
+videos/*/audio/raw/
+videos/*/audio/mix.png
+videos/*/audio/cues.json
+
+.DS_Store
+videos/*/snapshots/*.diff.png
+
+# experiments (re-create with their scripts)
+experiments/**/preview/
+experiments/**/build/
+experiments/**/audio/*.wav
+experiments/**/clips/
+videos/*/audio/*.flac.png
+experiments/**/audio/
+experiments/music-compare/index.html
+experiments/music-compare/schedule.js
+experiments/music-compare/takes.json
+
+experiments/music-compare/takes*/
+
+# the editor's local state (chat history, preferences)
+editor/state/
+experiments/visual-styles/sheet.png
+
+# custom fonts (lib/fonts/README.md): licences vary, so they are not committed by default
+lib/fonts/*
+!lib/fonts/README.md
+
+# Local production projects and uncurated feedback stay private by default.
+videos/*
+!videos/README.md
+!videos/welcome/
+knowledge/inbox/*.json
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local interface review preferences
+.impeccable/

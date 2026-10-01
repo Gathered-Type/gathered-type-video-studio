@@ -1,0 +1,2 @@
+# Audio beat analysis used by the editor and command-line tools.
+numpy>=1.24,<3

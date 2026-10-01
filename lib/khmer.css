@@ -1,0 +1,25 @@
+/* Shared Khmer text rules for Gladframe video compositions. Load after the Google Fonts link:
+ *   <link rel="stylesheet" href="../../lib/khmer.css">
+ *
+ * Measured on the real fonts (tools/readcheck.mjs, 2026-09-27): Khmer ink in Bayon reaches 1.15em above the
+ * baseline and 0.59em below it (1.73em in total); Kantumruy Pro 0.99em / 0.47em. Stacked lines therefore need
+ * about 1.7 line-height before tall above-marks of one line clear the subscripts of the line above. A single
+ * big word on its own line can go lower (1.2-1.5) - readcheck's line-spacing check decides.
+ * The ink also overflows the line box: keep cards, photos and buttons >= 0.6em below a Khmer line's box (and
+ * above it); readcheck fails anything opaque painted within 0.25em of the ink.
+ */
+.display { font-family: 'Bayon', sans-serif; font-weight: 400; line-height: 1.7; }
+.body-km { font-family: 'Kantumruy Pro', sans-serif; line-height: 1.75; }
+
+/* Reveal mask: the child <span> slides up into view. Generous padding keeps Khmer marks inside while it
+ * moves; unmaskSettled() (lib/khmer.js) opens the mask once the text has landed so glows are never clipped. */
+.m { display: block; overflow: hidden; padding: 0.3em 0.15em 0.35em; margin: -0.3em -0.15em -0.35em; }
+.m > span { display: inline-block; }
+
+/* Soft dark backing for text over bright or busy backgrounds (photos, bokeh, sunrise). Size and place it
+ * behind the text block; aim for readcheck contrast >= 4.5:1. */
+.scrim { position: absolute; pointer-events: none; background: radial-gradient(closest-side, rgba(12, 9, 10, .72), rgba(12, 9, 10, .5) 55%, rgba(12, 9, 10, 0)); }
+
+/* Social safe zone (Instagram Reels, TikTok, YouTube Shorts UI): keep text inside x 80-940 and y 250-1440; this box is
+   the centred version (140 px each side, so text is symmetric around the middle). */
+.safe-center { position: absolute; left: 140px; right: 140px; top: 250px; bottom: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }

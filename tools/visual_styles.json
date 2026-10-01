@@ -1,0 +1,127 @@
+{
+  "_about": "Optional visual idea library for Gladframe. Do not load or consult it during a normal build: the assistant should invent the concept from the article. Use it only when the user explicitly asks for references or presets, or asks for help after an original direction has already been attempted. These are prompts for exploration, never templates.",
+  "guardrails": [
+    "Readable: tools/readcheck.mjs passes with no warnings (reading time, contrast, line spacing, 40 px minimum, room for Khmer marks).",
+    "Khmer typography rules (README): line-height >= 1.7 for stacked lines, breaks only at the article's word boundaries, glows never clipped. Test any new Khmer font with readcheck - decorative ones (Moul, Fasthand, Freehand) need more line height and bigger sizes.",
+    "Inside the social safe zone: x 80-940, y 250-1440 (README Format).",
+    "30 s or less, deterministic (tools/verify.mjs), timed to the music's beat grid.",
+    "One focal idea per scene. At most 3 lines in one reading block, 4 readable lines and 2 reading blocks visible at once. A list or build-up is fine within those limits; past them, new phrases replace old ones. A label can support a headline, but metadata is not a composition.",
+    "The ending gives one short value-led prompt, one action, and the configured host/brand, held long enough to read. Do not stack the article title, author, read time, button and URL. The look of the ending is free.",
+    "Show off strong motion-graphics craft: purposeful transitions, cinematic timing, and expressive movement in shapes, images, light and texture around still, concise copy. No formatted-document filler: divider rules, cards and metadata must serve a clear visual concept, not compensate for weak hierarchy. One display typeface per scene; one accent treatment; one dominant visual gesture.",
+    "Brand touch: the organization's brand colour and logo mark appear at least in the ending - use the real logo from lib/brand ([data-brand=\"mark\"] or \"logo\"), recoloured to suit the background with the JSON block's \"brand\", never a drawn copy. Everything else (palette, fonts, layout) may change.",
+    "Treat cultural and religious imagery respectfully; use it only when relevant to the source article and configured audience.",
+    "Faithful to the article: its words, its claim, no bait, no view counts."
+  ],
+  "styles": [
+    {
+      "id": "cinematic-light", "name": "Cinematic light",
+      "feel": "Dark, photographic, a turn from shadow into warm light.",
+      "suits": "Turning points, hope after struggle, Easter and resurrection, prayer.",
+      "palette": { "bg": "#15151a", "ink": "#fff4e8", "accent": "#ffd27a", "brand": "#f06a3c" },
+      "type": { "display": "Bayon", "body": "Kantumruy Pro", "notes": "Big display words, gold for the key word." },
+      "layout": "Full-bleed cover photo or props cut from it; text upper-middle on a soft scrim.",
+      "motion": "Spring rises, slow push-ins, a warm light leak on the turn, dust motes on canvas.",
+      "texture": "Static film grain, vignette.",
+      "ending": "Article card (photo, title, author) with the orange button and a finger tap.",
+      "examples": ["pray-daily", "walk-by-the-spirit", "resurrection-of-jesus"]
+    },
+    {
+      "id": "editorial-paper", "name": "Editorial paper",
+      "feel": "A thoughtful magazine page: warm paper, dark ink, calm.",
+      "suits": "Teaching and Bible study, essays, doctrine explained simply.",
+      "palette": { "bg": "#f6efe4", "ink": "#1f1a17", "accent": "#cf4c28", "muted": "#8a7b6e" },
+      "type": { "display": "Moul", "body": "Noto Serif Khmer", "notes": "Moul for one headline per scene only; serif body. Give Moul line-height 2+." },
+      "layout": "Wide margins, a column of text, the cover photo as a framed print with a soft shadow, rules and page numbers as graphic accents.",
+      "motion": "Paper slides and gentle rises; underlines drawn under the key phrase; page turns between scenes.",
+      "texture": "Paper grain, a faint fold.",
+      "ending": "The article's title set like a headline, a short dek, an underlined 'read the whole article' link-style button."
+    },
+    {
+      "id": "kinetic-type", "name": "Kinetic type",
+      "feel": "Bold, rhythmic, modern: words hit on the beat.",
+      "suits": "Punchy statements, lists and countdowns, young audiences, invitations.",
+      "palette": { "bg": "#1b2a6b", "ink": "#ffffff", "accent": "#ffcf3f", "alt": "#f06a3c" },
+      "type": { "display": "Koulen", "body": "Kantumruy Pro", "notes": "Very large words (180-300 px), one idea per screen; Kdam Thmor Pro works too." },
+      "layout": "Solid colour fields that switch on the beat; words fill the safe zone; no photos, or one duotone cut-out.",
+      "motion": "Words land on beats (scale 0.9 -> 1 spring, masks, quick slides), background colour cuts on the downbeat, a counter ticking up.",
+      "texture": "None - flat and crisp.",
+      "ending": "The title stacked big, a bright button that pulses once on the beat, the URL."
+    },
+    {
+      "id": "duotone", "name": "Duotone photo",
+      "feel": "Modern and graphic: the cover photo in two colours.",
+      "suits": "Reflective articles, mission and outreach, everyday faith.",
+      "palette": { "bg": "#10243a", "ink": "#ffe9d6", "accent": "#ff8a5c", "light": "#f7c6a3" },
+      "type": { "display": "Kantumruy Pro", "body": "Kantumruy Pro", "notes": "Heavy weight (700) for headlines, regular for the rest." },
+      "layout": "Photo duotoned (CSS: grayscale + a gradient-map overlay in mix-blend-mode), text blocks as clean slabs of colour.",
+      "motion": "Slow parallax on the photo layers, text slides in on slabs, a colour swap at the turn.",
+      "texture": "Halftone dots at low opacity.",
+      "ending": "A duotone article card and a light-on-dark button."
+    },
+    {
+      "id": "night-sky", "name": "Night sky",
+      "feel": "Vast, quiet, awe - small words under a big sky.",
+      "suits": "God's greatness and creation, lament and comfort, prayer at night.",
+      "palette": { "bg": "#0b1030", "ink": "#eef1ff", "accent": "#ffd98a", "glow": "#7c8cff" },
+      "type": { "display": "Siemreap", "body": "Battambang", "notes": "Lighter, elegant; keep contrast with a glow or a scrim." },
+      "layout": "Lots of dark space, text centred in the upper-middle, a horizon or a single small figure.",
+      "motion": "Slow drift, stars twinkling (seeded, deterministic), a dawn gradient creeping up for the turn.",
+      "texture": "Canvas stars and a soft glow; no grain.",
+      "ending": "The title under a rising glow; a slim gold button."
+    },
+    {
+      "id": "hand-drawn", "name": "Hand-drawn",
+      "feel": "Warm, personal, like a journal or a teacher's whiteboard.",
+      "suits": "Testimonies, gentle stories, practical how-to, families and children.",
+      "palette": { "bg": "#fbf8f1", "ink": "#2b2b2b", "accent": "#e2663f", "marker": "#3a7bd5" },
+      "type": { "display": "Fasthand", "body": "Kantumruy Pro", "notes": "Handwritten Khmer for short accents only; body stays clean for reading." },
+      "layout": "Doodles and arrows around the text, a sketched frame around the photo, sticky-note cards for points.",
+      "motion": "SVG strokes drawing on (stroke-dashoffset), words written in, little wiggles on arrival (no shaking of text).",
+      "texture": "Paper, pencil shading.",
+      "ending": "A sticky note with the title and a hand-drawn arrow to the button."
+    },
+    {
+      "id": "split-collage", "name": "Split & collage",
+      "feel": "Energetic comparisons: two sides, torn paper, labels.",
+      "suits": "Myth vs truth, before / after, 'people say / the Bible says', everyday life.",
+      "palette": { "bg": "#efe6d8", "ink": "#1d1d1d", "accent": "#f06a3c", "second": "#2f6f73" },
+      "type": { "display": "Kdam Thmor Pro", "body": "Kantumruy Pro", "notes": "Labels in caps-like blocks of colour." },
+      "layout": "Two panels (top/bottom or angled), torn-paper edges, cut-out photos, stickers with short labels.",
+      "motion": "Panels slide and snap, pieces pinned on with a little overshoot (shapes only), a wipe across the split for the answer.",
+      "texture": "Paper scraps, tape.",
+      "ending": "The article card pinned like a clipping; the button as a big sticker."
+    },
+    {
+      "id": "khmer-craft", "name": "Khmer craft",
+      "feel": "Rooted in Cambodian art: ornament, silk, celebration.",
+      "suits": "Family and community, gratitude, celebrations, articles close to Cambodian life.",
+      "palette": { "bg": "#5a1a1a", "ink": "#fff3dc", "accent": "#e8b45a", "silk": "#1f4d3a" },
+      "type": { "display": "Moul", "body": "Battambang", "notes": "Moul headlines with generous line height; ornaments never touch text (readcheck rule 7)." },
+      "layout": "Kbach ornament lines as borders and dividers, silk-like gradients, framed photos of everyday life (markets, rice fields, families).",
+      "motion": "Ornaments unfurl from the centre, gentle gold shimmer, text rising within framed panels.",
+      "texture": "Silk sheen, fine gold lines.",
+      "ending": "A framed card with ornament corners; gold button."
+    },
+    {
+      "id": "minimal-white", "name": "Minimal white",
+      "feel": "Clean and still: one line at a time, room to breathe.",
+      "suits": "A single verse, meditations, short reflections.",
+      "palette": { "bg": "#ffffff", "ink": "#111111", "accent": "#cf4c28", "muted": "#9a9a9a" },
+      "type": { "display": "Noto Sans Khmer", "body": "Noto Sans Khmer", "notes": "Medium weight, generous size and spacing." },
+      "layout": "Centred lines with a lot of white space, a thin rule, the photo small or not at all.",
+      "motion": "Slow fades and small rises, one word highlighted in accent colour, nothing fast.",
+      "texture": "None.",
+      "ending": "Title, a thin orange underline, a minimal button."
+    }
+  ],
+  "shapes": [
+    { "id": "problem-turn", "name": "Problem → turn → tease", "flow": "Hook (the pain) → make it concrete → a visual turn with the key line → some real content → what's left + the ending.", "suits": "Most articles; used by the first three videos - vary it." },
+    { "id": "question-answer", "name": "Question → answer", "flow": "The article's question big → why it matters → the start of the answer → 'the full answer is in the article'.", "suits": "Q&A articles, pastoral answers." },
+    { "id": "countdown", "name": "Countdown / list", "flow": "'N ways…' → 2-3 points as fast cards on the beat → 'N more in the article'.", "suits": "List articles." },
+    { "id": "one-verse", "name": "One verse, slowly", "flow": "A single scripture line from the article revealed phrase by phrase, one reflection, the ending.", "suits": "Meditations, comfort, prayer." },
+    { "id": "myth-truth", "name": "Myth vs truth", "flow": "'Many think…' → 'The Bible says…' twice → the article.", "suits": "Correcting a common belief (e.g. merit vs grace), respectfully." },
+    { "id": "before-after", "name": "Before / after", "flow": "Life without → the turn → life with → the article.", "suits": "Change, hope, testimony." },
+    { "id": "voice", "name": "A voice", "flow": "A first-person line from the article like a letter or a testimony, slowly, then who wrote it and the article.", "suits": "Testimonies, personal essays." },
+    { "id": "statement", "name": "One strong statement", "flow": "One sentence built word by word on the beat, repeated with a twist, the article.", "suits": "Short punchy truths, invitations." }
+  ]
+}
