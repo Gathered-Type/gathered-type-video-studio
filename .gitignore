@@ -1,6 +1,7 @@
 # dependencies
 node_modules/
 .venv/
+__pycache__/
 
 # secrets
 .env

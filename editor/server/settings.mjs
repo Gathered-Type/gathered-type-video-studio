@@ -34,7 +34,7 @@ export const KEYS = [
   { name: 'OPENROUTER_API_KEY', label: 'OpenRouter', use: 'Required when Claude Code is not signed in · assistant with Opus 5.5', url: 'https://openrouter.ai/settings/keys' },
   { name: 'GEMINI_API_KEY', alt: ['GOOGLE_GEMINI_API_KEY'], label: 'Google Gemini', use: 'Required · music with Lyria 3.5', required: true, url: 'https://aistudio.google.com/apikey' },
   { name: 'FAL_AI_API_KEY', alt: ['FAL_KEY'], label: 'fal.ai', use: 'Optional · sound effects with ElevenLabs v2, MMAudio or Sonilo', url: 'https://fal.ai/dashboard/keys' },
-  { name: 'ELEVENLABS_API_KEY', label: 'ElevenLabs', use: 'Optional · sound effects directly from ElevenLabs', url: 'https://elevenlabs.io/app/settings/api-keys' },
+  { name: 'ELEVENLABS_API_KEY', label: 'ElevenLabs', use: 'Optional · sound effects and clean subtitle transcription', url: 'https://elevenlabs.io/app/settings/api-keys' },
 ];
 
 export function readEnv() {

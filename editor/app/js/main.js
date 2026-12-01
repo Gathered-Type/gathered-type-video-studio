@@ -2,6 +2,7 @@
 import { connect, on, api } from './api.js';
 import { mountHome } from './home.js';
 import { mountEditor } from './editor.js';
+import { mountSubtitles } from './subtitles.js';
 import { $, h, icon, notFound } from './ui.js';
 import { getSettings } from './settings.js';
 
@@ -30,9 +31,11 @@ async function route() {
   const root = $('#root');
   root.replaceChildren();
   const m = /^#\/v\/([^/?]+)(?:\?(.*))?$/.exec(hash);
-  const known = m || hash === '#/' || hash === '#' || hash === '';
+  const subtitles = /^#\/subtitles(?:\/([a-zA-Z0-9_-]+))?$/.exec(hash);
+  const known = m || subtitles || hash === '#/' || hash === '#' || hash === '';
   if (!known) { const s = await getSettings().catch(() => ({})); root.append(notFound('This page isn’t here', 'The editor has no page at this address.', s.organizationName)); return; }
-  const u = m ? await mountEditor(root, decodeURIComponent(m[1]), new URLSearchParams(m[2] || '')) : mountHome(root);
+  const u = m ? await mountEditor(root, decodeURIComponent(m[1]), new URLSearchParams(m[2] || ''))
+    : subtitles ? mountSubtitles(root, subtitles[1]) : mountHome(root);
   if (me !== seq) { u?.(); return; }      // the user moved on while this view was loading
   unmount = u;
 }
