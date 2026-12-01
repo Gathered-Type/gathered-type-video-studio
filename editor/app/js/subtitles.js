@@ -1,3 +1,4 @@
+import { openGuidedRoute, stepGuide } from './wizard.js';
 import { api } from './api.js';
 import { classifyFillers, normalizeFillerPhrase, suggestFillers } from './subtitle-fillers.js';
 import { canonicalFillerLanguage, captionModes, isSubtitleLanguage, styles, subtitleLanguageForMode, subtitleLanguageLabel, subtitleLanguageOptions } from './subtitle-options.js';
@@ -18,7 +19,7 @@ function statusBadge(status) {
   return h('span.chip' + tone, statuses[status] || status);
 }
 
-export function mountSubtitles(root, id) {
+export function mountSubtitles(root, id, guided = false) {
   document.title = 'Subtitles · Gladframe';
   let active = true, pollTimer, project, result, transcript, draft, wordPage = 0, versions = [], sourcePreview = false;
   let busy = false, pendingEdits = false, removedWord;
@@ -31,6 +32,11 @@ export function mountSubtitles(root, id) {
   const browse = h('a.sub-back', { href: '#/' }, icon('back'), 'Videos');
   const newProject = h('a.btn', { href: route }, icon('plus'), 'New subtitle project');
 
+  const guide = guided && stepGuide([
+    ['Choose your recording', 'Select a video with someone speaking, then choose Upload video.'],
+    ['Generate captions', 'Choose the spoken language and a style. Standard runs on this computer. Then choose Generate subtitles.'],
+    ['Review and download', 'Play the captioned video and check the words. Render again after corrections, then download the MP4 or the SRT subtitle file.'],
+  ], { start: id ? 1 : 0 });
   const heading = h('h1', { tabindex: -1 }, 'Subtitles');
   root.append(h('div.home.subtitles',
     h('header.top', browse, h('div.sep'), logoMark(), h('span.brand', 'Gladframe')),
@@ -39,7 +45,7 @@ export function mountSubtitles(root, id) {
         h('header.sub-heading',
           h('div', heading, h('p.muted', 'Turn speech in a video into styled subtitles.')),
           id && newProject),
-        h('section.sub-workspace', { 'aria-label': 'Subtitle workspace' }, work),
+        h('section.sub-workspace', { 'aria-label': 'Subtitle workspace' }, guide && guide.box, work),
         h('aside.sub-history', { 'aria-labelledby': 'sub-history-title' },
           h('h2#sub-history-title', 'Subtitle projects'), historyList)))));
   heading.focus({ preventScroll: true });
@@ -83,7 +89,11 @@ export function mountSubtitles(root, id) {
       try {
         const body = value.slice(0, value.size, 'application/octet-stream');
         const uploaded = await api.upload(`${base}/upload?name=${encodeURIComponent(value.name)}`, body);
-        if (active) location.hash = `${route}/${uploaded.id}`;
+        if (active) {
+          const destination = `${route}/${uploaded.id}`;
+          if (guide && !guide.box.hidden) openGuidedRoute(destination);
+          else location.hash = destination;
+        }
       } catch (error) {
         if (active) {
           uploadStatus.className = 'hint bad';
@@ -651,6 +661,7 @@ export function mountSubtitles(root, id) {
     const firstLoad = !project;
     const changedResult = next.result?.id !== project?.result?.id;
     project = next;
+    if (guide) guide.update(next.result ? 2 : 1);
     if (firstLoad) {
       fill(projectHeading, project.name);
       style.value = project.style || 'bottom';

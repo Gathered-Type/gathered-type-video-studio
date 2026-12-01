@@ -3,26 +3,43 @@ import { videosApi, on, api, removeWithUndo } from './api.js';
 import { h, icon, logoMark, modal, toast, spinner, ago, debounce, fill, money } from './ui.js';
 import { openCosts } from './costs.js';
 import { jobsButton } from './jobs.js';
-import { openSettings, getSettings } from './settings.js';
+import { offerWizard, startWizard } from './wizard.js';
+import { openSettings, getSettings, wizardPreference } from './settings.js';
 
 export function mountHome(root) {
   const grid = h('div.grid'), spent = h('p.muted'), brand = h('div.brand', 'Gladframe', h('small', 'Motion graphics studio'));
   const intro = h('p', 'Turn articles into editable motion-graphics videos.');
   const jb = jobsButton(null);
+  let videos = [], active = true, firstLoad = true, interacted = false;
+  const guide = h('button', { disabled: true, onclick: launch }, 'Getting started');
+  function launch() {
+    startWizard(guide.closest('.home'), { videos, opener: guide, preference: wizardPreference(),
+      newVideo, openBrand: () => openSettings('brand') });
+  }
+  const interact = () => { interacted = true; };
+  root.addEventListener('pointerdown', interact);
+  root.addEventListener('keydown', interact);
   root.append(h('div.home',
     h('div.top', logoMark(), brand, h('div.spacer'),
       h('a.btn.subtitles-home-link', { href: '#/subtitles' }, icon('captions'), 'Subtitles'), jb,
       h('button.ghost', { onclick: openSettings, title: 'Settings' }, icon('settings'), 'Settings')),
     h('div.home-body',
       h('div.home-head', h('div', h('h1', 'Videos'), intro, spent), h('div.spacer'),
-        h('button.primary', { onclick: newVideo }, icon('plus'), 'New video')),
+        h('div.row.wrap.home-actions', guide, h('button.primary', { onclick: newVideo }, icon('plus'), 'New video'))),
       grid)));
   const load = async () => {
     const settings = await getSettings();
+    if (!active) return;
     fill(brand, settings.organizationName, h('small', settings.organizationName === 'Gladframe' ? 'Motion graphics studio' : 'Studio · Powered by Gladframe'));
     document.title = settings.organizationName === 'Gladframe' ? 'Gladframe' : `${settings.organizationName} Studio · Powered by Gladframe`;
     intro.textContent = `Phone-portrait shorts that send people to articles${settings.articleHost ? ` on ${settings.articleHost}` : ''}.`;
     const list = await videosApi.list();
+    if (!active) return;
+    videos = list;
+    guide.disabled = false;
+    if (firstLoad && !interacted && settings.showStartupWizard !== false && offerWizard()
+        && !document.querySelector('dialog[open], .overlay')) launch();
+    firstLoad = false;
     const total = list.reduce((a, v) => a + (v.cost?.total || 0), 0);
     fill(spent, total ? `${money(total)} spent on music, sound effects and paid AI across ${list.filter(v => v.cost?.total).length} video${list.filter(v => v.cost?.total).length === 1 ? '' : 's'}${list.some(v => v.cost?.estimated) ? ' (some estimated)' : ''}` : '');
     fill(grid, h('div.card.new', { onclick: newVideo, role: 'button', tabindex: 0 },
@@ -33,7 +50,7 @@ export function mountHome(root) {
   addEventListener('videos-changed', reload);
   const off = on(e => { if (e.type === 'files:changed' || e.type === 'job:end') reload(); });
   load();
-  const unmount = () => { off(); jb.cleanup?.(); removeEventListener('videos-changed', reload); };
+  const unmount = () => { active = false; root.removeEventListener('pointerdown', interact); root.removeEventListener('keydown', interact); off(); jb.cleanup?.(); removeEventListener('videos-changed', reload); };
   return unmount;
 }
 

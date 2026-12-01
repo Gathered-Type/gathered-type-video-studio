@@ -13,11 +13,12 @@ import { soundPanel } from './panels/sound.js';
 import { checksPanel } from './panels/checks.js';
 import { renderPanel } from './panels/render.js';
 import { assistantPanel } from './assistant.js';
+import { stepGuide } from './wizard.js';
 import { costPill } from './costs.js';
 
 const TABS = [['edit', 'Edit', 'edit'], ['music', 'Music', 'music'], ['sound', 'Sound', 'volume'], ['checks', 'Checks', 'shield'], ['render', 'Render', 'film']];
 
-export async function mountEditor(root, slug) {
+export async function mountEditor(root, slug, guided = false) {
   let det;
   const settingsIn = getSettings().catch(() => {});   // the workspace's reading speed, before anything measures reading
   try { det = await videosApi.get(slug); }
@@ -378,7 +379,14 @@ export async function mountEditor(root, slug) {
     fill(pane, panels[E.tab].el);
     panels[E.tab].show?.();
   }
-  const side = h('div.side', tabsEl, pane);
+  const guide = guided && E.editable && stepGuide([
+    ['Preview a scene', 'Press Play to watch the video. Select a scene in the timeline below to work on it.'],
+    ['Try editing the text', 'In Edit, select a text field for your scene. Changes save as you type. Use Undo to reverse an edit.'],
+    ['Check the video', 'Use Checks to review timing and text before you export.'],
+    ['Export your video', 'The Render panel lists the steps to create an MP4. Start the render when you’re ready.'],
+  ], { select: i => E.setTab(['edit', 'edit', 'checks', 'render'][i]) });
+  if (guide) E.tab = 'edit';
+  const side = h('div.side', guide && guide.box, tabsEl, pane);
   const timeline = createTimeline(E);
   const assistant = assistantPanel(E);
   let aiOpen = localStorage.getItem('ed:ai') !== '0';

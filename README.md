@@ -68,6 +68,8 @@ For detailed steps, see [Connect your own AI services](docs/GETTING_STARTED.md#c
 
 ## Make a video
 
+New to the studio? Choose **Getting started** on the Videos screen for a guided walkthrough. [Guide and startup preferences](docs/GETTING_STARTED.md#use-the-getting-started-guide)
+
 1. Open **welcome** to try the timeline and editable text without generating paid assets. It uses original sample text and local assets.
 2. Set your brand, audience and provider credentials in **Settings**.
 3. Click **New video**, paste a public article URL and fetch the article. Use content and assets you have permission to adapt.

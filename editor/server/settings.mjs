@@ -26,7 +26,7 @@ export const WRITING_DEFAULTS = {
 // the smallest text size. readcheck, readtime, the editor's meters and the assistant all use it.
 // fonts: {<language>: [allowed family names]} (lib/fonts.js); a language with no list allows any font that covers it.
 // fontPairs: {<language>: [{display, displayWeight, text, textWeight, note}]}: when set, the assistant builds with one.
-const DEFAULTS = { provider: 'claude', claudeModel: 'opus', openrouterModel: 'anthropic/claude-opus-5.5', claudeEffort: 'xhigh', musicTakes: 1, musicFeel: 'modern',
+const DEFAULTS = { showStartupWizard: true, provider: 'claude', claudeModel: 'opus', openrouterModel: 'anthropic/claude-opus-5.5', claudeEffort: 'xhigh', musicTakes: 1, musicFeel: 'modern',
   organizationName: 'Gladframe', articleHost: '', outputPrefix: 'gladframe', readingCps: {}, readingMinHold: MIN_HOLD, readingMinTextPx: MIN_TEXT_PX, fonts: {}, fontPairs: {}, ...WRITING_DEFAULTS };
 
 // What each key unlocks, in the order the settings page lists them. `alt` names are accepted too (tools/keys.py).
@@ -68,6 +68,7 @@ export function read() {
   return { ...DEFAULTS, ...s };
 }
 export function write(patch) {
+  if ('showStartupWizard' in patch && typeof patch.showStartupWizard !== 'boolean') throw new Error('The startup guide preference must be true or false.');
   const s = { ...read(), ...Object.fromEntries(Object.entries(patch).filter(([k]) => k in DEFAULTS)) };
   if (!['low', 'medium', 'high', 'xhigh', 'max'].includes(s.claudeEffort)) s.claudeEffort = DEFAULTS.claudeEffort;
   s.musicTakes = Math.min(4, Math.max(1, Math.round(+s.musicTakes) || 1));
