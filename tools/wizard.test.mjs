@@ -30,7 +30,7 @@ test('startup wizard, persistent opt-out and guided tasks', { timeout: 90000 }, 
     page.on('pageerror', e => errors.push(e.message));
     const visit = (hash = '') => page.goto(base + '/' + hash, { waitUntil: 'domcontentloaded' });
     const click = (label, scope = '') => page.locator(scope + ' ::-p-aria([name="' + label + '"][role="button"])').click();
-    const home = '.home-actions button:not([disabled])';
+    const home = '.home-actions button:first-child:not(:disabled)';
     await visit();
     await page.waitForSelector('dialog.start-wizard[open]');
     await page.setViewport({ width: 375, height: 667 });
@@ -84,15 +84,15 @@ test('startup wizard, persistent opt-out and guided tasks', { timeout: 90000 }, 
     await page.click('.settings-panel input[type=checkbox]');
     assert.equal((await (await save).json()).showStartupWizard, false);
     const fresh = await browser.newPage();
-    await fresh.goto(base);
+    await fresh.goto(base, { waitUntil: 'domcontentloaded' });
     await fresh.waitForSelector(home);
     assert.equal(await fresh.$('dialog.start-wizard'), null);
-    await fresh.click('.home-actions button');
+    await fresh.locator(home).click();
     const enable = fresh.waitForResponse(r => r.url().endsWith('/api/settings') && r.request().method() === 'PUT');
     await fresh.locator('.start-wizard input[type=checkbox]').click();
     assert.equal((await (await enable).json()).showStartupWizard, true);
     const direct = await browser.newPage();
-    await direct.goto(base + '/#/subtitles');
+    await direct.goto(base + '/#/subtitles', { waitUntil: 'domcontentloaded' });
     await direct.waitForSelector('#sub-file');
     assert.equal(await direct.$('dialog, .step-guide'), null);
     assert.deepEqual(errors, []);
