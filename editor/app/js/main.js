@@ -1,5 +1,6 @@
 // Gladframe: #/ lists the videos, #/v/<slug> opens one in the editor.
 import { connect, on, api } from './api.js';
+import { takeGuidedRoute } from './wizard.js';
 import { mountHome } from './home.js';
 import { mountEditor } from './editor.js';
 import { mountSubtitles } from './subtitles.js';
@@ -34,8 +35,9 @@ async function route() {
   const subtitles = /^#\/subtitles(?:\/([a-zA-Z0-9_-]+))?$/.exec(hash);
   const known = m || subtitles || hash === '#/' || hash === '#' || hash === '';
   if (!known) { const s = await getSettings().catch(() => ({})); root.append(notFound('This page isn’t here', 'The editor has no page at this address.', s.organizationName)); return; }
-  const u = m ? await mountEditor(root, decodeURIComponent(m[1]), new URLSearchParams(m[2] || ''))
-    : subtitles ? mountSubtitles(root, subtitles[1]) : mountHome(root);
+  const guided = takeGuidedRoute(hash);
+  const u = m ? await mountEditor(root, decodeURIComponent(m[1]), guided)
+    : subtitles ? mountSubtitles(root, subtitles[1], guided) : mountHome(root);
   if (me !== seq) { u?.(); return; }      // the user moved on while this view was loading
   unmount = u;
 }

@@ -14,6 +14,16 @@ export async function getSettings(force) {
 const subs = new Set();
 export const onSettings = f => { subs.add(f); return () => subs.delete(f); };
 async function save(patch) { keep(await api.put('/api/settings', patch)); subs.forEach(f => f(cache)); return cache; }
+export function wizardPreference() {
+  const input = h('input', { type: 'checkbox', checked: cache?.showStartupWizard !== false, onchange: async () => {
+    const enabled = input.checked;
+    input.disabled = true;
+    try { await save({ showStartupWizard: enabled }); }
+    catch { input.checked = !enabled; toast('Could not save the startup guide preference. Try again.', { type: 'bad' }); }
+    finally { input.disabled = false; }
+  } });
+  return h('label.check', input, 'Show Getting started when I open the studio');
+}
 export const setProvider = provider => save({ provider });
 
 const CLAUDE_MODELS = [['', 'Default (your Claude Code setting)'], ['opus', 'Opus - best for building a whole video'], ['sonnet', 'Sonnet - fast, good for edits'],
@@ -28,7 +38,7 @@ const MUSIC_FEELS = [
 export async function openSettings(section) {
   let s = await getSettings(true);
   const groups = [
-    ['Workspace', [['brand', 'Brand', 'image']]],
+    ['Workspace', [['brand', 'Brand', 'image'], ['guide', 'Getting started', 'play']]],
     ['Video defaults', [['writing', 'Writing', 'edit'], ['reading', 'Reading', 'clock'], ['fonts', 'Fonts', 'list'], ['music', 'Music', 'music']]],
     ['Services', [['assistant', 'Assistant', 'sparkles'], ['keys', 'API keys', 'key']]],
   ];
@@ -408,7 +418,8 @@ export async function openSettings(section) {
         keyGroup('Music', ['GEMINI_API_KEY']),
         keyGroup('Sound effects · optional', s.keys.filter(k => !['OPENROUTER_API_KEY', 'GEMINI_API_KEY'].includes(k.name)).map(k => k.name)));
   }
-  const renderers = { brand: brandSection, writing: writingSection, reading: readingSection, fonts: fontsSection, music: musicSection, assistant: assistantSection, keys: keysSection };
+  const renderers = { brand: brandSection, guide: () => h('div.stack', wizardPreference(),
+    h('p.muted', 'The guide opens once per browser tab when you visit Videos. You can reopen it anytime with Getting started on the Videos screen.')), writing: writingSection, reading: readingSection, fonts: fontsSection, music: musicSection, assistant: assistantSection, keys: keysSection };
   function draw() {
     const controls = 'input, select, textarea, button, summary, a[href]';
     const focused = panel.contains(document.activeElement) ? [...panel.querySelectorAll(controls)].indexOf(document.activeElement) : -1;

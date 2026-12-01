@@ -7,6 +7,7 @@ import puppeteer from 'puppeteer-core';
 const [base = 'http://localhost:3351', out = '/tmp/gladframe-settings'] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 let settings = await fetch(`${base}/api/settings`).then(r => r.json());
+settings.showStartupWizard = false;
 settings.keys = settings.keys.map(k => ({ ...k, set: false }));
 const writes = [], requests = [], errors = [];
 const browser = await puppeteer.launch({
@@ -140,6 +141,7 @@ try {
   // Arrow keys activate categories; Home/End work; dialog focus wraps and returns to its opener.
   await page.focus('#settings-tab-keys'); await page.keyboard.press('Home');
   assert.equal(await active(), 'brand');
+  await page.keyboard.press('ArrowDown'); assert.equal(await active(), 'guide');
   await page.keyboard.press('ArrowDown'); assert.equal(await active(), 'writing');
   await page.keyboard.press('End'); assert.equal(await active(), 'keys');
   await page.focus('.modal-foot button'); await page.keyboard.press('Tab');
@@ -154,7 +156,7 @@ try {
   await page.evaluate(async () => { const { openSettings } = await import('/app/js/settings.js'); void openSettings('assistant'); });
   await page.waitForSelector('.settings-modal'); assert.equal(await active(), 'assistant', 'Contextual entry overrides the remembered tab');
 
-  const ids = ['brand', 'writing', 'reading', 'fonts', 'music', 'assistant', 'keys'];
+  const ids = ['brand', 'guide', 'writing', 'reading', 'fonts', 'music', 'assistant', 'keys'];
   for (const width of [1440, 960, 680, 390, 320]) {
     await page.setViewport({ width, height: width < 700 ? 844 : 1000 });
     for (const id of ids) {
@@ -165,7 +167,7 @@ try {
   }
   assert.equal(await page.$eval('.settings-nav', e => e.getAttribute('aria-orientation')), 'horizontal');
   assert.deepEqual(errors, []);
-  console.log(`PASS: all 7 categories, keyboard navigation, focus, persistence, contextual entry, and mocked saves; layouts at 5 widths. Screenshots: ${out}`);
+  console.log(`PASS: all 8 categories, keyboard navigation, focus, persistence, contextual entry, and mocked saves; layouts at 5 widths. Screenshots: ${out}`);
 } finally {
   await browser.close();
 }

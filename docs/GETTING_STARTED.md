@@ -130,6 +130,12 @@ It does not print key values, contact the AI providers, or generate paid assets.
 An `OK` key status confirms local configuration, not billing, credits, or model access.
 The command exits with a nonzero status when a required item for the full workflow is missing.
 
+## Use the Getting started guide
+
+When you first open **Videos** in a browser tab, choose what you want to do. The guide can walk you through subtitling a recording, making a video from an article, exploring the sample, or setting up your workspace. Saved video projects also appear as an option when available. The guide explains the next step and opens the matching tool.
+
+Close the guide with **×** or **Escape**. Choose **Getting started** on Videos to reopen it. To change whether it opens automatically in new tabs, use **Settings → Getting started** or the checkbox in the guide. Direct links to existing projects open straight into the project.
+
 ## Make your first video
 
 1. In **Settings → Brand**, set your organization name, article host, logos and export prefix. Gladframe is the default brand; the article host starts blank.
