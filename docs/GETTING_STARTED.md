@@ -63,7 +63,7 @@ Your AI provider charges you directly; installing Gladframe does not include a s
 | OpenRouter API key (`OPENROUTER_API_KEY`) | AI assistant through OpenRouter; default model: `anthropic/claude-opus-5.5` | Choose OpenRouter **or** Claude Code |
 | Google Gemini API key (`GEMINI_API_KEY`) | Music with Google Lyria 3.5 | Yes, for generated music |
 | fal.ai key (`FAL_AI_API_KEY`) | Generated sound effects | Optional |
-| ElevenLabs key (`ELEVENLABS_API_KEY`) | Alternative sound-effect provider | Optional |
+| ElevenLabs key (`ELEVENLABS_API_KEY`) | Sound effects and clean subtitle transcription | Optional |
 
 You do not need both assistant options or both sound-effect providers.
 
@@ -145,6 +145,45 @@ The assistant stops before the final render. The final export goes to
 `~/Movies/<export-prefix>-<video-name>/`; the composition and its assets remain in `videos/<video-name>/`.
 The editor's cost display tracks paid generation. See the [cost notes](../README.md#make-a-video)
 for how estimates, subscription usage, and billed calls differ.
+
+## Subtitle a video
+
+1. On the editor home screen, open **Subtitles** and upload your video.
+2. Choose the language the speaker uses. Choose **Khmer** for Khmer speech, or **Auto-detect** when you are
+   unsure. Choose a caption mode and a style, then generate the subtitles. Keep the editor running during setup and rendering.
+3. Play the captioned video and check it against the audio. You can correct spelling and word times,
+   insert a missing word or remove an extra one. Render again to apply your edits or try another style.
+4. Download **MP4** for a video with visible captions, or **SRT** to upload a separate subtitle track.
+   You can reopen the project from **Subtitles** to make another export.
+
+Gladframe generates captions in the spoken language and keeps each cue on the original video timeline.
+Uploads and exports are stored under the editor's local state directory (`editor/state/subtitles/` by default).
+
+- **Standard** transcribes locally. Selecting **Khmer** uses a dedicated 60 MB speech model with estimated word times. **Auto-detect** and the other languages use multilingual Whisper (about 1.6 GB on Apple Silicon).
+- **Pauses only (local)** adds Silero speech detection. Captions clear between speech intervals or retained words separated by at least 0.6 seconds. The first run downloads the detector and its runtime. [Silero VAD](https://github.com/snakers4/silero-vad)
+- **Clean captions (ElevenLabs)** also asks Scribe to omit fillers and false starts. Add an ElevenLabs key with Speech to Text access under **Settings → API keys**. Choosing **Generate with ElevenLabs** sends the extracted audio to the provider and uses your account’s credits. Re-rendering the same transcript after an edit or style change runs locally. Khmer is supported. [Scribe transcription options](https://elevenlabs.io/docs/api-reference/speech-to-text/convert) · [Supported languages](https://elevenlabs.io/docs/overview/capabilities/speech-to-text)
+
+During playback, select **Go to current word** to jump to its timed row. You can hide that occurrence as a filler or keep an occurrence that matches a saved phrase. To reuse a rule across videos, add the word or phrase under **Filler phrases**. **Suggested fillers** shows candidates found in this transcript and how often each occurs. Save a suggestion to apply it to that language. Render again to update the MP4 and SRT. Words you hide stay in the timed transcript so you can restore them.
+
+Check the transcript against the recording, especially for names and speech that switches between languages.
+
+For batch work, run the same pipeline from the repository root.
+
+```bash
+python3 tools/subtitles.py talk.mp4 --setup-if-needed --language km --caption-mode pauses --style karaoke --output-dir captions
+```
+
+The output directory contains `output.mp4`, `output.srt` and `output.words.json`. To render a corrected
+transcript, pass `--words captions/output.words.json` and a new output directory. The CLI reuses the saved caption mode. For hosted transcription of a new video, use `--caption-mode clean`. If you already have a
+compatible Whisper model, set `SUBTLE_MODEL` to its local directory before starting the editor or CLI.
+This override applies to either local mode, including Khmer.
+
+For batch filtering, pass `--filler-library fillers.json` with language-specific entries such as `{"en": ["um", "you know"]}`. Re-rendering a timing file reuses its saved phrases and per-word overrides unless you supply a new library.
+
+Gladframe adapts Subtle's MIT-licensed transcription helpers and presets, and renders captions with Chrome and FFmpeg. [Subtle source and notices](https://github.com/0xpratzyy/subtle/tree/49a5c05558f2fd8e25a4acaa1783dba11536d0ec)
+
+iAny (E-KHMER Technology) trained the dedicated Khmer model with speech data from DDD-Cambodia and iAny contributors.
+Gladframe downloads the original quantized weights under CC BY-SA 4.0. [Model card and attribution](https://huggingface.co/sengtha/whisper-base-khmer/tree/d7da9b014bec98f34074c627ee4a75421460148c) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## Troubleshooting
 

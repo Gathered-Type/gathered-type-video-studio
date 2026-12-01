@@ -19,6 +19,7 @@ import * as trash from './server/trash.mjs';
 import * as brand from '../tools/brand.mjs';
 import * as fonts from './server/fonts.mjs';
 import * as fontPairs from './server/fontpairs.mjs';
+import * as subtitles from './server/subtitles.mjs';
 
 const PORT = +(process.argv[2] || process.env.PORT || 3351);
 const REPO = V.REPO, APP = path.join(REPO, 'editor', 'app');
@@ -108,6 +109,7 @@ async function api(req, res, url) {
   // /api/events
   if (p[0] === 'events') return sse(req, res);
   if (p[0] === 'version') return json(res, 200, { boot: BOOT, app: appVersion() });
+  if (p[0] === 'subtitles') return subtitles.handle(req, res, url, p.slice(1));
   // /api/videos...
   if (p[0] === 'videos') {
     if (p.length === 1 && m === 'GET') return json(res, 200, V.list());
@@ -247,8 +249,11 @@ const server = http.createServer(async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     const origin = req.headers.origin, type = req.headers['content-type'] || '';
     if (origin && !ORIGINS.has(origin)) { res.writeHead(403); return res.end('cross-origin request refused'); }
-    const upload = url.pathname === '/api/fonts/upload' ? /^font\//.test(type) : url.pathname.endsWith('/upload') ? /^image\//.test(type) : null;
+    const subtitleUpload = /^\/api\/+subtitles\/+upload\/*$/.test(url.pathname);
+    const upload = subtitleUpload ? /^(application\/octet-stream|video\/[\w.+-]+)(?:\s*;|$)/i.test(type)
+      : url.pathname === '/api/fonts/upload' ? /^font\//.test(type) : url.pathname.endsWith('/upload') ? /^image\//.test(type) : null;
     if (req.method !== 'DELETE' && !(upload ?? type.startsWith('application/json'))) {
+      if (subtitleUpload) return json(res, 415, { error: 'Send the video file as the request body.' });
       res.writeHead(415); return res.end('send JSON');
     }
   }
@@ -263,7 +268,10 @@ const server = http.createServer(async (req, res) => {
 V.watch();
 ai.recoverInterrupted();
 // On Ctrl-C / kill: stop the assistant and running tools with the editor instead of leaving them orphaned.
-for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { ai.stopAll(); jobs.stopAll(); setTimeout(() => process.exit(0), 300); });
-server.listen(PORT, '127.0.0.1', () => console.log(`Gladframe editor: http://localhost:${PORT}`));
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { ai.stopAll(); jobs.stopAll(); subtitles.stopAll(); setTimeout(() => process.exit(0), 300); });
+server.listen(PORT, '127.0.0.1', () => {
+  subtitles.recoverInterrupted();
+  console.log(`Gladframe editor: http://localhost:${PORT}`);
+});
 server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `port ${PORT} is busy - try: node editor/server.mjs ${PORT + 1}` : e.message); process.exit(1); });
 export { emit };

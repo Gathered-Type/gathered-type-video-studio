@@ -13,6 +13,7 @@ You can explore the editor and the bundled silent demo without any API keys.
 - [Run locally](#run-locally)
 - [Configure your workspace](#configure-your-workspace)
 - [Make a video](#make-a-video)
+- [Subtitle an existing video](#subtitle-an-existing-video)
 - [Command-line workflow](#command-line-workflow)
 - [Documentation](#documentation)
 - [Development](#development)
@@ -60,7 +61,7 @@ Open **Settings** to configure:
 | OpenRouter | Alternative assistant through an API key | Add `OPENROUTER_API_KEY` from [OpenRouter](https://openrouter.ai/settings/keys) |
 | Google Gemini | Generated music through Lyria | Add `GEMINI_API_KEY` from [AI Studio](https://aistudio.google.com/apikey) and enable project billing |
 | fal.ai | Optional generated sound effects | Add `FAL_AI_API_KEY` from [fal.ai](https://fal.ai/dashboard/keys) |
-| ElevenLabs | Optional alternative for sound effects | Add `ELEVENLABS_API_KEY` from [ElevenLabs](https://elevenlabs.io/app/settings/api-keys) |
+| ElevenLabs | Optional sound effects and clean subtitle transcription | Add `ELEVENLABS_API_KEY` from [ElevenLabs](https://elevenlabs.io/app/settings/api-keys) |
 
 Choose one assistant provider. Review model availability, credits and billing with your provider before generation.
 For detailed steps, see [Connect your own AI services](docs/GETTING_STARTED.md#connect-your-own-ai-services).
@@ -81,6 +82,12 @@ keys and custom fonts are excluded from version control by default; the public c
 
 The cost display records generation charges and estimates in each project's `costs.jsonl`.
 Subscription usage and estimates can differ from actual billing; your provider account is the billing source.
+
+## Subtitle an existing video
+
+Open **Subtitles** on the editor home screen and upload a video. Pick its spoken language or **Auto-detect**, choose a style, and generate the captions. You can correct the timed words, save filler phrases by language, and export a captioned MP4 or SRT. Khmer has a dedicated local transcription model and font.
+
+**Standard** and **Pauses only** run locally without API keys. **Clean captions** also removes fillers and false starts through ElevenLabs when you choose to send it the audio. [Subtitle setup and CLI examples](docs/GETTING_STARTED.md#subtitle-a-video)
 
 ## Command-line workflow
 

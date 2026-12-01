@@ -19,7 +19,7 @@
     "setup": "node tools/setup.mjs",
     "doctor": "node tools/doctor.mjs",
     "editor": "node editor/server.mjs",
-    "test": "node --test tools/*.test.mjs"
+    "test": "node --test tools/*.test.mjs editor/test-subtitle-fillers.mjs && python3 tools/test_subtitle_cleanup.py"
   },
   "homepage": "https://github.com/sungkhum/gladframe#readme",
   "bugs": {

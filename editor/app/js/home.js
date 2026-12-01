@@ -10,7 +10,8 @@ export function mountHome(root) {
   const intro = h('p', 'Turn articles into editable motion-graphics videos.');
   const jb = jobsButton(null);
   root.append(h('div.home',
-    h('div.top', logoMark(), brand, h('div.spacer'), jb,
+    h('div.top', logoMark(), brand, h('div.spacer'),
+      h('a.btn.subtitles-home-link', { href: '#/subtitles' }, icon('captions'), 'Subtitles'), jb,
       h('button.ghost', { onclick: openSettings, title: 'Settings' }, icon('settings'), 'Settings')),
     h('div.home-body',
       h('div.home-head', h('div', h('h1', 'Videos'), intro, spent), h('div.spacer'),
