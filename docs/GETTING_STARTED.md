@@ -29,8 +29,8 @@ The Python dependency, NumPy, is installed by the setup command below.
 Open Terminal and run:
 
 ```bash
-git clone https://github.com/sungkhum/gladframe.git
-cd gladframe
+git clone https://github.com/Gathered-Type/gathered-type-video-studio.git
+cd gathered-type-video-studio
 npm ci
 npm run setup
 npm run editor
@@ -44,7 +44,7 @@ Open [localhost:3351](http://localhost:3351) in your browser. Keep Terminal runn
 Press **Ctrl-C** in Terminal to stop the editor. To open it again:
 
 ```bash
-cd gladframe
+cd gathered-type-video-studio
 npm run editor
 ```
 

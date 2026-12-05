@@ -4,6 +4,9 @@ Gladframe is an open-source, local motion-graphics studio for turning articles i
 Build a video from an article with an AI assistant, refine its text and timing in the browser, then render an MP4.
 Each composition is an HTML page animated with GSAP, with editable content and timing stored alongside it.
 
+Gladframe is the Video Studio in [Gathered Type](https://gatheredtype.com), a set of open-source publishing apps for
+Christian ministries. It installs and runs on its own.
+
 Bring your own **Claude Code account or OpenRouter API key** for the assistant, and a **Google Gemini API key**
 for generated music. Sound-effect providers are optional. Provider usage is billed to your own accounts.
 You can explore the editor and the bundled silent demo without any API keys.
@@ -26,8 +29,8 @@ If you use Homebrew, install the command-line prerequisites with `brew install g
 Install Chrome separately. See the [first-run guide](docs/GETTING_STARTED.md) for provider setup and platform notes.
 
 ```bash
-git clone https://github.com/sungkhum/gladframe.git
-cd gladframe
+git clone https://github.com/Gathered-Type/gathered-type-video-studio.git
+cd gathered-type-video-studio
 npm ci
 npm run setup
 npm run editor
