@@ -29,7 +29,7 @@ The Python dependency, NumPy, is installed by the setup command below.
 Open Terminal and run:
 
 ```bash
-git clone https://github.com/sungkhum/gladframe.git
+git clone https://github.com/Gathered-Type/gladframe.git
 cd gladframe
 npm ci
 npm run setup

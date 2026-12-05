@@ -1,6 +1,6 @@
 # Security policy
 
-Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/sungkhum/gladframe/security/advisories/new)
+Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/Gathered-Type/gladframe/security/advisories/new)
 when available. If that feature is unavailable, open an issue asking for a private contact channel without posting
 vulnerability details. Include reproduction steps, affected versions and impact in the private report.
 Never include live API keys or private project content.
