@@ -1,0 +1,270 @@
+{
+  "_about": "Music styles for Lyria prompts (project.json \"music\"). Pick by the article's mood and message, and vary them from video to video. Each opens at full level on the first beat (README step 4). Sections assume 80 BPM, 12 s phrases: sunrise/bloom at 0:12, lift at 0:24, last chord at 0:30 - retime them to the storyboard. Made from the round-2 prompt test (experiments/music-compare/round2.py, 2026-09-28).",
+  "styles": [
+    {
+      "id": "chamber",
+      "name": "Chamber: felt piano and cello",
+      "moods": [
+        "tender",
+        "reflective",
+        "comfort",
+        "grief",
+        "prayer",
+        "intimate"
+      ],
+      "suits": "Personal, quiet articles: prayer, grief and comfort, confession, God’s nearness. The favourite of the first test (C1).",
+      "bpm": 80,
+      "style": "Tender, hopeful devotional instrumental for felt piano and solo cello, close-miked so you hear the soft felt hammers and the bow on the strings; a violin and a nylon-string guitar join later. Warm and intimate, natural acoustic sound, human feel with gentle dynamics. No synthesizers, pads or drum machines.",
+      "sections": [
+        [
+          "0:00",
+          "0:12",
+          "Opening",
+          "Starts right away on the first beat, clearly audible from the very first second: no silence, no fade-in, no quiet ambient intro. The felt piano plays a simple, slightly wistful two-note figure on every beat while the cello holds long low notes. Restrained but present.",
+          4
+        ],
+        [
+          "0:12",
+          "0:24",
+          "Sunrise",
+          "At 0:12 the harmony opens into a warm major key: the violin and the nylon-string guitar join, the piano plays a simple singable melody over flowing chords, the cello moves underneath. Hopeful and warm.",
+          6
+        ],
+        [
+          "0:24",
+          "0:30",
+          "Lift",
+          "The melody rises an octave and the strings play fuller, warm and joyful, with no fade.",
+          7
+        ],
+        [
+          "0:30",
+          "0:36",
+          "Last chord",
+          "One final warm chord on the downbeat at exactly 0:30, ringing out naturally.",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "worship",
+      "name": "Modern worship, ambient",
+      "moods": [
+        "hopeful",
+        "uplifting",
+        "praise",
+        "community",
+        "modern"
+      ],
+      "suits": "Praise, God’s greatness, the church together, hope after struggle - modern and spacious.",
+      "bpm": 80,
+      "style": "Contemporary worship instrumental: warm grand piano, ambient electric guitar with long shimmering reverb and gentle swells, a round warm bass, and soft modern drums (brushed snare, gentle kick) that enter at the sunrise. Spacious, hopeful and modern, polished but organic, played with a human feel.",
+      "sections": [
+        [
+          "0:00",
+          "0:12",
+          "Opening",
+          "Starts right away on the first beat, clearly audible from the very first second: no silence, no fade-in, no quiet ambient intro. Steady piano eighth notes on a simple chord with a soft ambient guitar texture; restrained but present.",
+          4
+        ],
+        [
+          "0:12",
+          "0:24",
+          "Sunrise",
+          "At 0:12 the drums and bass enter, the chords open into a bright major key and the electric guitar plays a simple melodic line. Hopeful.",
+          6
+        ],
+        [
+          "0:24",
+          "0:30",
+          "Lift",
+          "Fuller: the drums build, the guitar swells soar and the piano melody moves higher, energy sustained, no fade.",
+          7
+        ],
+        [
+          "0:30",
+          "0:36",
+          "Last chord",
+          "One final warm chord on the downbeat at exactly 0:30, ringing out naturally.",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "folk",
+      "name": "Indie folk",
+      "moods": [
+        "warm",
+        "everyday",
+        "journey",
+        "gratitude",
+        "practical"
+      ],
+      "suits": "Everyday faith and practical how-to articles: habits, walking with God, gratitude, family.",
+      "bpm": 80,
+      "style": "Warm modern indie-folk instrumental: fingerpicked steel-string acoustic guitar, upright piano, a cello line, soft hand percussion and handclaps. Bright, close and natural, with a human feel. No synthesizers or drum machines.",
+      "sections": [
+        [
+          "0:00",
+          "0:12",
+          "Opening",
+          "Starts right away on the first beat, clearly audible from the very first second: no silence, no fade-in, no quiet ambient intro. A gentle, slightly wistful fingerpicked guitar pattern carries the melody.",
+          4
+        ],
+        [
+          "0:12",
+          "0:24",
+          "Sunrise",
+          "At 0:12 the piano and cello join, the harmony brightens into a hopeful major key and soft hand percussion keeps time.",
+          6
+        ],
+        [
+          "0:24",
+          "0:30",
+          "Lift",
+          "Handclaps and fuller strumming join and the melody lifts, joyful, with no fade.",
+          7
+        ],
+        [
+          "0:30",
+          "0:36",
+          "Last chord",
+          "One final warm chord on the downbeat at exactly 0:30, ringing out naturally.",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "neoclassical",
+      "name": "Neo-classical piano",
+      "moods": [
+        "contemplative",
+        "serious",
+        "theology",
+        "lament to hope",
+        "depth"
+      ],
+      "suits": "Deep or serious teaching: doctrine, suffering and lament that turns to hope, big questions.",
+      "bpm": 80,
+      "style": "Modern neo-classical piece: a solo felt piano, close-miked, with a soft string section joining. Flowing, emotional and minimalist, with gentle, natural dynamics. No synthesizers or drums.",
+      "sections": [
+        [
+          "0:00",
+          "0:12",
+          "Opening",
+          "Starts right away on the first beat, clearly audible from the very first second: no silence, no fade-in, no quiet ambient intro. Flowing piano arpeggios in a minor key.",
+          4
+        ],
+        [
+          "0:12",
+          "0:24",
+          "Sunrise",
+          "At 0:12 the arpeggios move to a warm major key, soft strings enter underneath and a simple melody appears in the right hand.",
+          6
+        ],
+        [
+          "0:24",
+          "0:30",
+          "Lift",
+          "The strings swell warmly and the melody rises, fuller and hopeful, with no fade.",
+          7
+        ],
+        [
+          "0:30",
+          "0:36",
+          "Last chord",
+          "One final warm chord on the downbeat at exactly 0:30, ringing out naturally.",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "lofi",
+      "name": "Warm lo-fi",
+      "moods": [
+        "calm",
+        "focused",
+        "daily routine",
+        "young",
+        "reading"
+      ],
+      "suits": "Calm daily-devotional and Bible-reading articles, study, routines - modern and relaxed, for a younger audience.",
+      "bpm": 80,
+      "style": "Warm modern lo-fi instrumental: soft Rhodes electric piano and felt piano chords, a relaxed hip-hop beat with a loose, human swing, deep round bass and gentle clean electric guitar licks. Cosy, calm and hopeful; clean sound, no vinyl crackle.",
+      "sections": [
+        [
+          "0:00",
+          "0:12",
+          "Opening",
+          "Starts right away on the first beat, clearly audible from the very first second: no silence, no fade-in, no quiet ambient intro. Rhodes chords with a soft kick and snare, calm and a little wistful.",
+          4
+        ],
+        [
+          "0:12",
+          "0:24",
+          "Sunrise",
+          "At 0:12 the chords brighten into a major key and the bass and a warm guitar melody join. Hopeful.",
+          6
+        ],
+        [
+          "0:24",
+          "0:30",
+          "Lift",
+          "Fuller: extra percussion and a higher melody, with no fade.",
+          6
+        ],
+        [
+          "0:30",
+          "0:36",
+          "Last chord",
+          "The beat stops on the downbeat at 0:30 and one warm Rhodes chord rings out.",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "pop",
+      "name": "Uplifting acoustic pop",
+      "moods": [
+        "joyful",
+        "bright",
+        "celebration",
+        "invitation",
+        "energetic"
+      ],
+      "suits": "Joy and celebration: Easter, testimonies, good news, invitations - bright and catchy.",
+      "bpm": 80,
+      "style": "Uplifting modern acoustic pop instrumental: bright strummed acoustic guitar, piano, warm bass, a light kick and snare with handclaps, and a simple, catchy piano hook. Positive and warm, natural and human.",
+      "sections": [
+        [
+          "0:00",
+          "0:12",
+          "Opening",
+          "Starts right away on the first beat, clearly audible from the very first second: no silence, no fade-in, no quiet ambient intro. Gentle muted guitar strums and piano chords.",
+          4
+        ],
+        [
+          "0:12",
+          "0:24",
+          "Sunrise",
+          "At 0:12 the full band enters: the strummed guitar opens up, kick, snare and bass join; bright and hopeful.",
+          6
+        ],
+        [
+          "0:24",
+          "0:30",
+          "Lift",
+          "Handclaps join and the piano hook plays an octave higher, joyful, with no fade.",
+          7
+        ],
+        [
+          "0:30",
+          "0:36",
+          "Last chord",
+          "One final warm chord on the downbeat at exactly 0:30, ringing out naturally.",
+          4
+        ]
+      ]
+    }
+  ]
+}

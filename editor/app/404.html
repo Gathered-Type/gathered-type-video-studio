@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not found · Gladframe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/app.css">
+<link rel="icon" href="/app/gladframe.svg" type="image/svg+xml">
+<style>body { overflow: auto; }</style>
+</head>
+<body>
+<div class="nf-page">
+  <div class="top"><a href="/#/" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><div class="logo img"><img src="/app/gladframe.svg" alt=""></div><div class="brand">Gladframe<small>Article motion graphics</small></div></a></div>
+  <div class="nf"><div class="nf-box">
+    <div class="nf-phone"><span class="nf-code">404</span></div>
+    <h1>This page isn’t here</h1>
+    <p>There’s nothing at <code id="path">this address</code>. It may have moved, or the address has a typo.</p>
+    <div class="nf-actions"><a class="btn primary" href="/#/">Back to your videos</a></div>
+  </div></div>
+</div>
+<script>document.getElementById('path').textContent = location.pathname;</script>
+</body>
+</html>

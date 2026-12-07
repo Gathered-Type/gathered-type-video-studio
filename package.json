@@ -1,0 +1,28 @@
+{
+  "name": "gladframe",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gathered-Type/gathered-type-video-studio.git"
+  },
+  "description": "A local motion-graphics studio for turning articles into editable portrait videos",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "puppeteer-core": "^25.12.0"
+  },
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "doctor": "node tools/doctor.mjs",
+    "editor": "node editor/server.mjs",
+    "test": "node --test tools/*.test.mjs editor/test-subtitle-fillers.mjs && python3 tools/test_subtitle_cleanup.py"
+  },
+  "homepage": "https://github.com/Gathered-Type/gathered-type-video-studio#readme",
+  "bugs": {
+    "url": "https://github.com/Gathered-Type/gathered-type-video-studio/issues"
+  }
+}

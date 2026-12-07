@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<title>Visual directions</title>
+<!-- One still per direction in tools/visual_styles.json, same words, to see how different they can feel.
+     node experiments/visual-styles/shot.mjs -> experiments/visual-styles/sheet.png -->
+<link href="https://fonts.googleapis.com/css2?family=Bayon&family=Kantumruy+Pro:wght@400;700&family=Moul&family=Noto+Serif+Khmer:wght@400;600&family=Koulen&family=Siemreap&family=Battambang:wght@400;700&family=Fasthand&family=Kdam+Thmor+Pro&family=Noto+Sans+Khmer:wght@400;500&family=Inter:wght@500;700&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #111114; color: #ecebe8; font-family: Inter, sans-serif; padding: 40px; width: 1260px; }
+  h1 { font-size: 26px; margin-bottom: 6px; } p.sub { color: #a09d95; margin-bottom: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 360px); gap: 50px 60px; }
+  .cell b { display: block; margin-top: 12px; font-size: 16px; } .cell span { color: #a09d95; font-size: 13px; }
+  .f { width: 360px; height: 640px; position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  .f > * { position: absolute; }
+  .ph { background: url(../../videos/pray-daily/og.png) 70% 50% / cover; }
+  /* 1 cinematic light */
+  .s1 { background: #15151a; } .s1 .ph { inset: 0; filter: saturate(.5) brightness(.55); }
+  .s1 .sh { inset: 0; background: linear-gradient(#15151aee 30%, #15151a55 65%, #15151acc); }
+  .s1 .t { top: 92px; left: 0; right: 0; text-align: center; font-family: Bayon; color: #fff4e8; font-size: 34px; line-height: 1.7; }
+  .s1 .t em { display: block; font-style: normal; font-size: 110px; line-height: 1.15; color: #ffd27a; text-shadow: 0 0 30px #ffd27a88; }
+  /* 2 editorial paper */
+  .s2 { background: #f6efe4; color: #1f1a17; }
+  .s2 .k { top: 96px; left: 34px; font: 600 11px Inter; letter-spacing: .2em; color: #cf4c28; }
+  .s2 .t { top: 118px; left: 34px; right: 34px; font-family: Moul; font-size: 28px; line-height: 2.1; }
+  .s2 .b { top: 250px; left: 34px; right: 34px; font-family: 'Noto Serif Khmer'; font-size: 16px; line-height: 1.9; color: #4a3f38; border-top: 2px solid #1f1a17; padding-top: 10px; }
+  .s2 .ph { top: 360px; left: 34px; width: 292px; height: 170px; box-shadow: 0 10px 24px #0003; border: 6px solid #fff; }
+  /* 3 kinetic type */
+  .s3 { background: #1b2a6b; }
+  .s3 .t { top: 100px; left: 26px; font-family: Koulen; color: #fff; font-size: 64px; line-height: 1.5; }
+  .s3 .t em { font-style: normal; color: #ffcf3f; font-size: 190px; line-height: 1.1; display: block; }
+  .s3 .bar { left: 0; right: 0; bottom: 150px; height: 70px; background: #f06a3c; }
+  .s3 .bar i { position: absolute; left: 26px; top: 12px; font: normal 30px Koulen; color: #fff; }
+  /* 4 duotone */
+  .s4 { background: #10243a; } .s4 .ph { inset: 0; filter: grayscale(1) contrast(1.2); }
+  .s4 .tone { inset: 0; background: linear-gradient(#10243a, #ff8a5c); mix-blend-mode: color; opacity: .95; }
+  .s4 .tone2 { inset: 0; background: #10243a; mix-blend-mode: multiply; opacity: .45; }
+  .s4 .slab { left: 26px; right: 26px; top: 110px; background: #ffe9d6; color: #10243a; padding: 12px 18px; font: 700 30px/1.75 'Kantumruy Pro'; }
+  .s4 .slab em { font-style: normal; color: #d6512a; }
+  /* 5 night sky */
+  .s5 { background: radial-gradient(ellipse at 50% 120%, #3b3f8f 0%, #141a4a 45%, #0b1030 75%); }
+  .s5 .stars { inset: 0; background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 60%, #fff9, transparent), radial-gradient(1px 1px at 85% 55%, #fff, transparent), radial-gradient(1px 1px at 10% 75%, #fffc, transparent),
+    radial-gradient(1.2px 1.2px at 60% 40%, #fff, transparent), radial-gradient(1px 1px at 30% 12%, #fffb, transparent); }
+  .s5 .t { top: 120px; left: 0; right: 0; text-align: center; font-family: Siemreap; font-size: 26px; line-height: 2; color: #eef1ff; text-shadow: 0 0 18px #7c8cff; }
+  .s5 .t em { display: block; font-style: normal; font-family: Battambang; font-weight: 700; font-size: 44px; color: #ffd98a; }
+  .s5 .hz { left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, #ffd98a44); }
+  /* 6 hand-drawn */
+  .s6 { background: #fbf8f1; color: #2b2b2b; }
+  .s6 .t { top: 100px; left: 30px; right: 30px; font-family: Fasthand; font-size: 40px; line-height: 2; color: #2b2b2b; }
+  .s6 .b { top: 260px; left: 30px; right: 30px; font: 400 18px/1.9 'Kantumruy Pro'; }
+  .s6 svg { left: 22px; top: 190px; width: 300px; height: 80px; }
+  .s6 .note { top: 360px; left: 50px; width: 250px; height: 150px; background: #ffe98f; transform: rotate(-3deg); box-shadow: 0 6px 14px #0002; padding: 16px; font: 700 20px/1.8 'Kantumruy Pro'; }
+  /* 7 split collage */
+  .s7 { background: #efe6d8; }
+  .s7 .top { left: 0; right: 0; top: 0; height: 330px; background: #2f6f73; clip-path: polygon(0 0, 100% 0, 100% 88%, 70% 95%, 40% 86%, 0 94%); }
+  .s7 .l1 { top: 96px; left: 24px; background: #fff; color: #1d1d1d; padding: 4px 14px; font: 22px/1.8 'Kdam Thmor Pro'; transform: rotate(-2deg); }
+  .s7 .q { top: 150px; left: 24px; right: 24px; color: #fff; font: 700 26px/1.75 'Kantumruy Pro'; }
+  .s7 .l2 { top: 370px; left: 24px; background: #f06a3c; color: #fff; padding: 4px 14px; font: 22px/1.8 'Kdam Thmor Pro'; transform: rotate(1.5deg); }
+  .s7 .a { top: 424px; left: 24px; right: 24px; color: #1d1d1d; font: 700 26px/1.75 'Kantumruy Pro'; }
+  /* 8 khmer craft */
+  .s8 { background: radial-gradient(ellipse at 50% 30%, #7a2424, #5a1a1a 60%, #3d1010); }
+  .s8 .frame { inset: 70px 22px 110px; border: 2px solid #e8b45a; outline: 1px solid #e8b45a88; outline-offset: 6px; }
+  .s8 .orn { left: 50%; transform: translateX(-50%); top: 58px; width: 120px; height: 26px; }
+  .s8 .t { top: 130px; left: 30px; right: 30px; text-align: center; font-family: Moul; color: #fff3dc; font-size: 26px; line-height: 2.2; }
+  .s8 .t em { font-style: normal; color: #e8b45a; }
+  .s8 .b { top: 300px; left: 40px; right: 40px; text-align: center; font: 400 17px/1.9 Battambang; color: #f3d9b1; }
+  /* 9 minimal white */
+  .s9 { background: #fff; color: #111; }
+  .s9 .t { top: 200px; left: 36px; right: 36px; text-align: center; font: 500 30px/1.9 'Noto Sans Khmer'; }
+  .s9 .t em { font-style: normal; color: #cf4c28; }
+  .s9 .rule { top: 330px; left: 150px; width: 60px; height: 2px; background: #cf4c28; }
+  .s9 .b { top: 350px; left: 36px; right: 36px; text-align: center; font: 400 16px/1.9 'Noto Sans Khmer'; color: #9a9a9a; }
+  .safe { left: 26px; right: 47px; top: 83px; bottom: 160px; border: 1px dashed #ff5d5d55; pointer-events: none; }
+</style>
+</head>
+<body>
+<h1>Nine visual directions (tools/visual_styles.json)</h1>
+<p class="sub">Same words, different looks - starting points to mix and vary, not templates. The dashed line is the social safe zone.</p>
+<div class="grid">
+  <div class="cell"><div class="f s1"><div class="ph"></div><div class="sh"></div><div class="t">របៀបអធិស្ឋាន<em>៧</em>យ៉ាងដ៏សាមញ្ញ</div><div class="safe"></div></div><b>Cinematic light</b><span>turning points, hope, Easter</span></div>
+  <div class="cell"><div class="f s2"><div class="k">PRAYER · ការអធិស្ឋាន</div><div class="t">របៀបអធិស្ឋាន ៧ យ៉ាង</div><div class="b">ដ៏សាមញ្ញ ប្រចាំថ្ងៃ សម្រាប់អ្នកដែលចង់ជួបព្រះជារៀងរាល់ថ្ងៃ</div><div class="ph"></div><div class="safe"></div></div><b>Editorial paper</b><span>teaching, Bible study</span></div>
+  <div class="cell"><div class="f s3"><div class="t"><em>៧</em>យ៉ាង</div><div class="bar"><i>ប្រចាំថ្ងៃ</i></div><div class="safe"></div></div><b>Kinetic type</b><span>punchy lists, young audiences</span></div>
+  <div class="cell"><div class="f s4"><div class="ph"></div><div class="tone"></div><div class="tone2"></div><div class="slab">របៀបអធិស្ឋាន <em>៧ យ៉ាង</em> ដ៏សាមញ្ញ</div><div class="safe"></div></div><b>Duotone photo</b><span>reflective, mission</span></div>
+  <div class="cell"><div class="f s5"><div class="stars"></div><div class="hz"></div><div class="t">សូមផ្ទៀងព្រះកាណ៌មក<em>ព្រះអម្ចាស់អើយ</em></div><div class="safe"></div></div><b>Night sky</b><span>awe, lament, prayer</span></div>
+  <div class="cell"><div class="f s6"><div class="t">ពាក្យអធិស្ឋាន...</div><svg viewBox="0 0 300 80"><path d="M8 40 C 80 10, 160 70, 290 30" fill="none" stroke="#e2663f" stroke-width="5" stroke-linecap="round"/></svg><div class="b">ដដែលៗ រៀងរាល់ថ្ងៃ?</div><div class="note">៧ យ៉ាងដ៏សាមញ្ញ</div><div class="safe"></div></div><b>Hand-drawn</b><span>testimony, practical, families</span></div>
+  <div class="cell"><div class="f s7"><div class="top"></div><div class="l1">គេគិតថា</div><div class="q">អធិស្ឋាន គឺពាក្យដដែលៗ</div><div class="l2">ព្រះគម្ពីរ</div><div class="a">សូមផ្ទៀងព្រះកាណ៌មក</div><div class="safe"></div></div><b>Split &amp; collage</b><span>myth vs truth, before/after</span></div>
+  <div class="cell"><div class="f s8"><div class="frame"></div><svg class="orn" viewBox="0 0 120 26"><path d="M2 13 Q 30 -6 60 13 Q 90 32 118 13" fill="none" stroke="#e8b45a" stroke-width="2"/><circle cx="60" cy="13" r="4" fill="#e8b45a"/></svg><div class="t">ការអធិស្ឋាន<br><em>ប្រចាំថ្ងៃ</em></div><div class="b">សម្រាប់គ្រួសារ និងសហគមន៍</div><div class="safe"></div></div><b>Khmer craft</b><span>family, gratitude, celebration</span></div>
+  <div class="cell"><div class="f s9"><div class="t">សូម<em>ការពារ</em><br>និងរក្សាទូលបង្គំ</div><div class="rule"></div><div class="b">ទំនុកតម្កើង ៨៦</div><div class="safe"></div></div><b>Minimal white</b><span>a verse, meditation</span></div>
+</div>
+</body>
+</html>

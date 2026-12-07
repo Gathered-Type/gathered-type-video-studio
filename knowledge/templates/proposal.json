@@ -1,0 +1,9 @@
+{
+  "topic": "layout",
+  "title": "Short title describing the reusable finding",
+  "appliesTo": "The conditions, language, renderer, and type of task where it applies",
+  "recommendation": "What to do, based on the observed result",
+  "evidence": ["Source path or explicit feedback, what was checked, and the actual result"],
+  "versions": "Relevant tested tool/model versions, or unknown",
+  "kind": "observation"
+}

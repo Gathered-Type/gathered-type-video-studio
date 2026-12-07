@@ -1,0 +1,818 @@
+{
+  "alarm-bell": {
+    "length": 8.0,
+    "loudest_at": 1.555,
+    "sample_peak_dbfs": 0.9,
+    "file": "sounds/alarm-bell.flac",
+    "tags": [
+      "time-routine",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14575103,
+      "url": "https://download.audiohero.com/track/14575103",
+      "title": "CLOCK, ALARM",
+      "description": "Alarm clock bell ringing"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "bird-single": {
+    "length": 0.42,
+    "loudest_at": 0.165,
+    "sample_peak_dbfs": 1.7,
+    "file": "sounds/bird-single.flac",
+    "tags": [
+      "morning-nature",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14682572,
+      "url": "https://download.audiohero.com/track/14682572",
+      "title": "Sparrow, House Chirps",
+      "description": "Single short chirps, medium perspective"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "birds-dawn": {
+    "length": 30.0,
+    "loudest_at": 27.345,
+    "sample_peak_dbfs": 1.3,
+    "file": "sounds/birds-dawn.flac",
+    "tags": [
+      "morning-nature",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 24878464,
+      "url": "https://download.audiohero.com/track/24878464",
+      "title": "Birds, Ext",
+      "description": "Early dawn bird chorus"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "breath-out": {
+    "length": 1.73,
+    "loudest_at": 0.185,
+    "sample_peak_dbfs": 1.7,
+    "file": "sounds/breath-out.flac",
+    "tags": [
+      "people-emotion",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14617470,
+      "url": "https://download.audiohero.com/track/14617470",
+      "title": "Female: Relieved Exhale",
+      "description": "Relieved exhale"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "calendar-tear": {
+    "length": 0.772,
+    "loudest_at": 0.205,
+    "sample_peak_dbfs": 1.9,
+    "file": "sounds/calendar-tear.flac",
+    "tags": [
+      "paper-books",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14515899,
+      "url": "https://download.audiohero.com/track/14515899",
+      "title": "PAPER, TEAR",
+      "description": "Pad of paper: tear off single sheet"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "chime": {
+    "length": 2.5,
+    "loudest_at": 0.52
+  },
+  "chime-shimmer": {
+    "length": 2.48,
+    "loudest_at": 0.535,
+    "sample_peak_dbfs": -4.1,
+    "file": "sounds/chime-shimmer.mp3",
+    "tags": [
+      "musical-accents",
+      "starter"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "ElevenLabs",
+      "model": "elevenlabs-sfx",
+      "prompt": null,
+      "derived_from": "library/sfx/chime.mp3"
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Use subject to the provider terms for the originating generation."
+    }
+  },
+  "church-bell": {
+    "length": 4.969,
+    "loudest_at": 0.035,
+    "sample_peak_dbfs": 1.9,
+    "file": "sounds/church-bell.flac",
+    "tags": [
+      "church-devotional",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14558515,
+      "url": "https://download.audiohero.com/track/14558515",
+      "title": "BELL, CHURCH",
+      "description": "Single soft church bell ring, low frequency"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "church-room": {
+    "length": 30.0,
+    "loudest_at": 20.105,
+    "sample_peak_dbfs": 1.4,
+    "file": "sounds/church-room.flac",
+    "tags": [
+      "church-devotional",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 30019328,
+      "url": "https://download.audiohero.com/track/30019328",
+      "title": "Ambience: Chapel Church Main Room",
+      "description": "Quiet church interior, practically silent"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "clock-tick": {
+    "length": 0.44,
+    "loudest_at": 0.145,
+    "sample_peak_dbfs": 0.8,
+    "file": "sounds/clock-tick.flac",
+    "tags": [
+      "time-routine",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14583533,
+      "url": "https://download.audiohero.com/track/14583533",
+      "title": "CLOCK, TICK",
+      "description": "Wall clock ticking"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "clock-ticking": {
+    "length": 10.0,
+    "loudest_at": 6.565,
+    "sample_peak_dbfs": 1.2,
+    "file": "sounds/clock-ticking.flac",
+    "tags": [
+      "time-routine",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14583533,
+      "url": "https://download.audiohero.com/track/14583533",
+      "title": "CLOCK, TICK",
+      "description": "Wall clock ticking"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "count": {
+    "length": 1.5,
+    "loudest_at": 0.0
+  },
+  "flip": {
+    "length": 0.6,
+    "loudest_at": 0.24
+  },
+  "footsteps-path": {
+    "length": 6.0,
+    "loudest_at": 4.495,
+    "sample_peak_dbfs": 1.8,
+    "file": "sounds/footsteps-path.flac",
+    "tags": [
+      "people-emotion",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14555940,
+      "url": "https://download.audiohero.com/track/14555940",
+      "title": "FOOTSTEP, GRAVEL",
+      "description": "Walking on gravel, close up"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "heartbeat": {
+    "length": 3.0,
+    "loudest_at": 1.82
+  },
+  "heartbeat-calm": {
+    "length": 8.0,
+    "loudest_at": 0.125,
+    "sample_peak_dbfs": 1.6,
+    "file": "sounds/heartbeat-calm.flac",
+    "tags": [
+      "people-emotion",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14572954,
+      "url": "https://download.audiohero.com/track/14572954",
+      "title": "HEARTBEAT, FULL COUNT",
+      "description": "Slow heartbeat"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "heartbeat-fast": {
+    "length": 8.0,
+    "loudest_at": 6.875,
+    "sample_peak_dbfs": 2.0,
+    "file": "sounds/heartbeat-fast.flac",
+    "tags": [
+      "people-emotion",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14559543,
+      "url": "https://download.audiohero.com/track/14559543",
+      "title": "HEARTBEAT, BEATING",
+      "description": "Fast heartbeat with blood flow"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "horns": {
+    "length": 4.5,
+    "loudest_at": 3.06
+  },
+  "impact": {
+    "length": 2.5,
+    "loudest_at": 0.02
+  },
+  "impact-soft": {
+    "length": 2.65,
+    "loudest_at": 0.005,
+    "sample_peak_dbfs": 1.1,
+    "file": "sounds/impact-soft.flac",
+    "tags": [
+      "transitions",
+      "starter"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "fal.ai",
+      "model": "elevenlabs",
+      "prompt": "Deep soft cinematic impact, a warm low boom with a smooth reverb tail",
+      "derived_from": "videos/pray-daily/audio/sfx_impact.flac"
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Use subject to the provider terms for the originating generation."
+    }
+  },
+  "lock": {
+    "length": 0.5,
+    "loudest_at": 0.16
+  },
+  "match-candle": {
+    "length": 1.12,
+    "loudest_at": 0.095,
+    "sample_peak_dbfs": 1.6,
+    "file": "sounds/match-candle.flac",
+    "tags": [
+      "church-devotional",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 29977108,
+      "url": "https://download.audiohero.com/track/29977108",
+      "title": "Fire, Matches: Matches",
+      "description": "Hard match strike, flame, sizzle and hiss"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "moto-horns": {
+    "length": 2.0,
+    "loudest_at": 1.125,
+    "sample_peak_dbfs": 1.2,
+    "file": "sounds/moto-horns.flac",
+    "tags": [
+      "cambodian-daily-life",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 29981264,
+      "url": "https://download.audiohero.com/track/29981264",
+      "title": "Horn: Horns",
+      "description": "Close Vespa horn honks, two times"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "moto-traffic": {
+    "length": 30.0,
+    "loudest_at": 16.575,
+    "sample_peak_dbfs": 0.6,
+    "file": "sounds/moto-traffic.flac",
+    "tags": [
+      "cambodian-daily-life",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14622176,
+      "url": "https://download.audiohero.com/track/14622176",
+      "title": "Thailand: Heavy Traffic Ambience",
+      "description": "Medium-speed traffic with cars and scooters"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "notify-ding": {
+    "length": 2.2,
+    "loudest_at": 0.005,
+    "sample_peak_dbfs": 1.0,
+    "file": "sounds/notify-ding.flac",
+    "tags": [
+      "ui-phone",
+      "starter",
+      "stand-in"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "fal.ai",
+      "model": "elevenlabs",
+      "prompt": "One gentle modern notification ding, warm and clear, a soft bell tone with a short natural decay.",
+      "chosen_take": 0
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Starter stand-in; replace with the AH-preferred licensed recording when available."
+    }
+  },
+  "page-flip": {
+    "length": 0.38,
+    "loudest_at": 0.115,
+    "sample_peak_dbfs": 1.8,
+    "file": "sounds/page-flip.flac",
+    "tags": [
+      "paper-books",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 30014597,
+      "url": "https://download.audiohero.com/track/30014597",
+      "title": "Miscellaneous: Book Handle Page Flip Thin",
+      "description": "Book handle page flip, thin"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "page-turn": {
+    "length": 0.84,
+    "loudest_at": 0.075,
+    "sample_peak_dbfs": 0.5,
+    "file": "sounds/page-turn.flac",
+    "tags": [
+      "paper-books",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14654602,
+      "url": "https://download.audiohero.com/track/14654602",
+      "title": "PageTurnStandard PE1016904",
+      "description": "Page Turn Standard"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "paper-slide": {
+    "length": 0.9,
+    "loudest_at": 0.335,
+    "sample_peak_dbfs": 1.9,
+    "file": "sounds/paper-slide.flac",
+    "tags": [
+      "paper-books",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 29970836,
+      "url": "https://download.audiohero.com/track/29970836",
+      "title": "Paper, Foley: Paper Slides",
+      "description": "Close paper slides, various"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "phone-alarm": {
+    "length": 1.8,
+    "loudest_at": 1.215,
+    "sample_peak_dbfs": 1.3,
+    "file": "sounds/phone-alarm.flac",
+    "tags": [
+      "time-routine",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14542004,
+      "url": "https://download.audiohero.com/track/14542004",
+      "title": "RINGTONE, ALARM",
+      "description": "Smart phone vibe chime alarm or alert"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "piano-note": {
+    "length": 1.68,
+    "loudest_at": 0.135,
+    "sample_peak_dbfs": 2.0,
+    "file": "sounds/piano-note.flac",
+    "tags": [
+      "musical-accents",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14677896,
+      "url": "https://download.audiohero.com/track/14677896",
+      "title": "Piano Plays Single Notes",
+      "description": "Piano plays single notes"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "pop": {
+    "length": 0.7,
+    "loudest_at": 0.16
+  },
+  "rain-light": {
+    "length": 30.0,
+    "loudest_at": 2.025,
+    "sample_peak_dbfs": 0.4,
+    "file": "sounds/rain-light.flac",
+    "tags": [
+      "morning-nature",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 29970192,
+      "url": "https://download.audiohero.com/track/29970192",
+      "title": "Rain: Rain",
+      "description": "Light steady rain on dirt"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "rain-tin-roof": {
+    "length": 30.0,
+    "loudest_at": 13.065,
+    "sample_peak_dbfs": 1.3,
+    "file": "sounds/rain-tin-roof.flac",
+    "tags": [
+      "morning-nature",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 29970233,
+      "url": "https://download.audiohero.com/track/29970233",
+      "title": "Rain: Rain",
+      "description": "Steady rain on a tin roof, interior barn"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "riser": {
+    "length": 2.48,
+    "loudest_at": 2.055,
+    "sample_peak_dbfs": 2.6,
+    "file": "sounds/riser.mp3",
+    "tags": [
+      "transitions",
+      "starter"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "ElevenLabs",
+      "model": "elevenlabs-sfx",
+      "prompt": null,
+      "derived_from": "library/sfx/riser.mp3"
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Use subject to the provider terms for the originating generation."
+    }
+  },
+  "rooster": {
+    "length": 1.581,
+    "loudest_at": 0.635,
+    "sample_peak_dbfs": -0.2,
+    "file": "sounds/rooster.flac",
+    "tags": [
+      "morning-nature",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14558065,
+      "url": "https://download.audiohero.com/track/14558065",
+      "title": "BIRD, ROOSTER",
+      "description": "Farm rooster exterior, single call"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "screen-tap": {
+    "length": 0.31,
+    "loudest_at": 0.085,
+    "sample_peak_dbfs": 2.0,
+    "file": "sounds/screen-tap.flac",
+    "tags": [
+      "ui-phone",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 14672905,
+      "url": "https://download.audiohero.com/track/14672905",
+      "title": "TapCounterFinger HF041102",
+      "description": "Tap a counter with a finger"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "steps": {
+    "length": 2.4,
+    "loudest_at": 1.9
+  },
+  "swell": {
+    "length": 3.0,
+    "loudest_at": 0.78
+  },
+  "swell-sunrise": {
+    "length": 2.98,
+    "loudest_at": 1.275,
+    "sample_peak_dbfs": 1.5,
+    "file": "sounds/swell-sunrise.flac",
+    "tags": [
+      "transitions",
+      "starter"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "fal.ai",
+      "model": "elevenlabs",
+      "prompt": "Warm cinematic sunrise swell with bright shimmer, rising slowly then blooming into a soft glowing chord",
+      "derived_from": "videos/pray-daily/audio/sfx_swell.flac"
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Use subject to the provider terms for the originating generation."
+    }
+  },
+  "swipe": {
+    "length": 0.25,
+    "loudest_at": 0.035,
+    "sample_peak_dbfs": -0.0,
+    "file": "sounds/swipe.flac",
+    "tags": [
+      "ui-phone",
+      "starter",
+      "stand-in"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "fal.ai",
+      "model": "elevenlabs",
+      "prompt": "A short soft touchscreen swipe sound, airy and tactile, one quick left-to-right gesture, modern and subtle, one-shot.",
+      "chosen_take": 0
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Starter stand-in; replace with the AH-preferred licensed recording when available."
+    }
+  },
+  "tap": {
+    "length": 0.6,
+    "loudest_at": 0.0
+  },
+  "tap-soft": {
+    "length": 0.27,
+    "loudest_at": 0.005,
+    "sample_peak_dbfs": -1.5,
+    "file": "sounds/tap-soft.flac",
+    "tags": [
+      "ui-phone",
+      "starter"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "fal.ai",
+      "model": "elevenlabs",
+      "prompt": "Soft modern UI button tap, a single short clean click",
+      "derived_from": "videos/pray-daily/audio/sfx_tap.flac"
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Use subject to the provider terms for the originating generation."
+    }
+  },
+  "tick": {
+    "length": 5.0,
+    "loudest_at": 1.48
+  },
+  "whoosh": {
+    "length": 1.2,
+    "loudest_at": 0.18
+  },
+  "whoosh-long": {
+    "length": 1.67,
+    "loudest_at": 0.595,
+    "sample_peak_dbfs": 1.9,
+    "file": "sounds/whoosh-long.flac",
+    "tags": [
+      "transitions",
+      "starter",
+      "stand-in"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "fal.ai",
+      "model": "elevenlabs",
+      "prompt": "Long airy whoosh transition: starts quietly, rises smoothly as it sweeps past, then fades away. Bright light high-frequency air.",
+      "chosen_take": 2
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Starter stand-in; replace with the AH-preferred licensed recording when available."
+    }
+  },
+  "whoosh-short": {
+    "length": 0.77,
+    "loudest_at": 0.245,
+    "sample_peak_dbfs": 1.3,
+    "file": "sounds/whoosh-short.flac",
+    "tags": [
+      "transitions",
+      "starter"
+    ],
+    "source": {
+      "type": "AI",
+      "provider": "fal.ai",
+      "model": "elevenlabs",
+      "prompt": "Airy whoosh transition: starts quietly, swells quickly as it sweeps past, then fades away. Bright, light, high-frequency air.",
+      "derived_from": "videos/pray-daily/audio/sfx_whoosh.flac"
+    },
+    "license": {
+      "type": "ai-generated",
+      "note": "Use subject to the provider terms for the originating generation."
+    }
+  },
+  "wind-chimes": {
+    "length": 8.0,
+    "loudest_at": 7.525,
+    "sample_peak_dbfs": -3.4,
+    "file": "sounds/wind-chimes.flac",
+    "tags": [
+      "musical-accents",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 24877715,
+      "url": "https://download.audiohero.com/track/24877715",
+      "title": "Signal, Wind Chimes",
+      "description": "Garden wind chimes tinkling"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  },
+  "wind-gentle": {
+    "length": 30.0,
+    "loudest_at": 29.155,
+    "sample_peak_dbfs": 0.8,
+    "file": "sounds/wind-gentle.flac",
+    "tags": [
+      "morning-nature",
+      "starter"
+    ],
+    "source": {
+      "type": "AH",
+      "provider": "AudioHero",
+      "track_id": 29950121,
+      "url": "https://download.audiohero.com/track/29950121",
+      "title": "Winds: Winds",
+      "description": "Very mild, fairly steady wind without gusts"
+    },
+    "license": {
+      "type": "AudioHero subscription",
+      "note": "Single-user licence; keep audio outside git. Use in new videos only while the subscription is active."
+    }
+  }
+}
