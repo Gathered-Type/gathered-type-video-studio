@@ -48,3 +48,15 @@ writing perspective. New workspaces use neutral Gladframe defaults.
 - Capture worthwhile new findings with evidence using `knowledge/templates/proposal.json` inside the source video's
   folder, then `node tools/knowledge.mjs capture videos/<slug>/lesson.json`. Follow `knowledge/CONTRIBUTING.md` for
   deduplication and curation. Do not append lessons to README, auto-promote proposals, or rewrite core rules.
+
+## How this repository is maintained
+
+This is the open source project, and changes are made here directly. The maintainers also keep a separate private
+workspace with one publisher's own brand, defaults and productions. An improvement to the shared tooling is brought
+here by hand, with neutral defaults and invented examples. Nothing that identifies that workspace belongs in this
+repository, its commit messages or its pull requests.
+
+Maintainers commit with the project identity, the author of the existing commits on `main`
+(`git log -1 --format='%an <%ae>' origin/main`). A change goes through a pull request so the checks run, and reaches
+`main` as a fast-forward to the checked commit, so every commit on `main` carries that identity. In your own
+workspace or fork, change the code freely.
