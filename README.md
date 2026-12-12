@@ -11,13 +11,28 @@ Bring your own **Claude Code account or OpenRouter API key** for the assistant, 
 for generated music. Sound-effect providers are optional. Provider usage is billed to your own accounts.
 You can explore the editor and the bundled silent demo without any API keys.
 
-## Install with an agent
+## Set up Gladframe with your AI agent
 
-[Local setup and provider costs](setup/README.md)
+The editor runs on your Mac. You’ll need Node.js 24.22.3, Python 3, Chrome and FFmpeg.
 
-Give your coding assistant this request.
+Copy this prompt into an AI coding agent that can run commands.
 
-> Set up Gladframe from https://github.com/Gathered-Type/gathered-type-video-studio on my Mac. Follow AGENTS.md and setup/README.md. Check prerequisites, start the local editor and show me the welcome demo and how to stop it. Keep the editor private and explain optional provider charges before I add keys in Settings.
+```text
+Help me run Gladframe on my Mac.
+https://github.com/Gathered-Type/gathered-type-video-studio
+Read AGENTS.md and setup/README.md. Check prerequisites and start the editor.
+Show me the welcome demo and how to stop the editor. Keep it private.
+Explain provider charges before I enter any keys in Settings.
+```
+
+**Prefer to do it yourself?** [Follow the Mac setup guide](setup/README.md#local-setup) or [run the individual commands](#run-locally).
+
+<details>
+<summary>Instructions for AI agents</summary>
+
+Read [AGENTS.md](AGENTS.md) and the [setup guide](setup/README.md) first. Preserve existing installations. Run `node setup.mjs check --json` and `node setup.mjs start --json` in a fresh clone. Keep the editor on this computer. Verify a running trial with `node setup.mjs verify --json`. Keep credentials in private settings.
+
+</details>
 
 ## Contents
 
