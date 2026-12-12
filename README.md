@@ -11,6 +11,14 @@ Bring your own **Claude Code account or OpenRouter API key** for the assistant, 
 for generated music. Sound-effect providers are optional. Provider usage is billed to your own accounts.
 You can explore the editor and the bundled silent demo without any API keys.
 
+## Install with an agent
+
+[Local setup and provider costs](setup/README.md)
+
+Give your coding assistant this request.
+
+> Set up Gladframe from https://github.com/Gathered-Type/gathered-type-video-studio on my Mac. Follow AGENTS.md and setup/README.md. Check prerequisites, start the local editor and show me the welcome demo and how to stop it. Keep the editor private and explain optional provider charges before I add keys in Settings.
+
 ## Contents
 
 - [Run locally](#run-locally)

@@ -58,3 +58,6 @@ __pycache__/
 
 # Local interface review preferences
 .impeccable/
+
+# Private local trial state and logs
+/.gt-local/

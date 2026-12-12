@@ -1,5 +1,7 @@
 # Gladframe
 
+For a fresh installation read [setup/README.md](setup/README.md) first. Run the local launcher on the owner’s Mac. Keep the editor private and explain provider charges before use. Keep secrets out of chat, logs and Git.
+
 Brandable phone-portrait motion graphics for articles. Use the configured brand, source language, audience and
 writing perspective. New workspaces use neutral Gladframe defaults.
 
