@@ -23,6 +23,8 @@ https://github.com/Gathered-Type/gathered-type-video-studio
 Read AGENTS.md and setup/README.md. Check prerequisites and start the editor.
 Show me the welcome demo and how to stop the editor. Keep it private.
 Explain provider charges before I enter any keys in Settings.
+If we fix a setup problem others may face, offer to draft a pull request. Keep
+our details private and ask before sharing anything.
 ```
 
 **Prefer to do it yourself?** [Follow the Mac setup guide](setup/README.md#local-setup) or [run the individual commands](#run-locally).
@@ -33,6 +35,8 @@ Explain provider charges before I enter any keys in Settings.
 Read [AGENTS.md](AGENTS.md) and the [setup guide](setup/README.md) first. Preserve existing installations. Run `node setup.mjs check --json` and `node setup.mjs start --json` in a fresh clone. Keep the editor on this computer. Verify a running trial with `node setup.mjs verify --json`. Keep credentials in private settings.
 
 </details>
+
+**Help other teams.** Did you make setup easier or fix a bug? Your agent can [prepare a pull request](CONTRIBUTING.md) for you to review. For example, you could share a fix for captions that overlap on small screens while keeping the footage, brand assets and recordings private.
 
 ## Contents
 
